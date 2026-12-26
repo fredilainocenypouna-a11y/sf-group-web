@@ -1,0 +1,130 @@
+/* ==========================================================================
+   SF GROUP — Design System · Tokens
+   Palette institutionnelle tirée du logo officiel SF GROUP (bleus, bleu nuit).
+   Une variante d'accent par branche via <body data-branch="...">.
+   ========================================================================== */
+
+:root {
+  /* Bleu nuit (couleur dominante du logo) */
+  --navy-950: #040D20;
+  --navy-900: #071A3E;
+  --navy-800: #0A2250;
+  --navy-700: #0F3272;
+
+  /* Bleus du monogramme */
+  --blue-700: #084FA6;
+  --blue-600: #0B63CE;
+  --blue-500: #1479E8;
+  --blue-400: #2F8BFF;
+  --sky-400: #4FC3F7;
+
+  /* Neutres */
+  --ink: #0B1730;
+  --ink-soft: #2A3B5A;
+  --muted: #54657F;
+  --line: #D9E3F2;
+  --line-strong: #BCCDE7;
+  --bg: #F4F7FC;
+  --surface: #FFFFFF;
+  --surface-2: #EBF1FA;
+
+  /* Sémantiques */
+  --ok: #0B6B4A;
+  --warn: #7A5200;
+
+  /* Accent par défaut : SF GROUP */
+  --accent: #2F8BFF;
+  --accent-strong: #0B63CE;
+  --accent-ink: #084FA6;
+  --accent-soft: #E5F1FF;
+  --accent-glow: rgba(47, 139, 255, 0.34);
+
+  /* Typographie */
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Échelle de titres (fluide) */
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.3rem;
+  --fs-2xl: clamp(1.55rem, 3.2vw, 2.35rem);
+  --fs-3xl: clamp(1.9rem, 4.2vw, 3rem);
+  --fs-4xl: clamp(2.15rem, 5.4vw, 3.8rem);
+
+  /* Espacements (base 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --section-y: clamp(48px, 7vw, 88px);
+
+  /* Rayons */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px rgba(7, 26, 62, 0.06), 0 2px 10px rgba(7, 26, 62, 0.05);
+  --shadow: 0 14px 36px rgba(7, 26, 62, 0.11);
+  --shadow-lg: 0 28px 64px rgba(4, 13, 32, 0.24);
+
+  /* Mouvement */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.28s;
+
+  /* Largeur du contenu */
+  --container: 1160px;
+}
+
+/* ---- Variante d'accent par branche ------------------------------------- */
+
+body[data-branch="group"] {
+  --accent: #2F8BFF;
+  --accent-strong: #0B63CE;
+  --accent-ink: #084FA6;
+  --accent-soft: #E5F1FF;
+  --accent-glow: rgba(47, 139, 255, 0.34);
+}
+
+body[data-branch="digital"] {
+  --accent: #19B5E0;
+  --accent-strong: #086F94;
+  --accent-ink: #076C90;
+  --accent-soft: #E0F6FC;
+  --accent-glow: rgba(25, 181, 224, 0.32);
+}
+
+body[data-branch="events"] {
+  --accent: #E64B86;
+  --accent-strong: #B92C63;
+  --accent-ink: #A32456;
+  --accent-soft: #FDE7EF;
+  --accent-glow: rgba(230, 75, 134, 0.32);
+}
+
+body[data-branch="learning"] {
+  --accent: #16A87E;
+  --accent-strong: #0B7356;
+  --accent-ink: #0A6E52;
+  --accent-soft: #E1F6EF;
+  --accent-glow: rgba(22, 168, 126, 0.30);
+}
+
+body[data-branch="immobilier"] {
+  --accent: #E7A21A;
+  --accent-strong: #8A5A00;
+  --accent-ink: #8A5A00;
+  --accent-soft: #FDF1DA;
+  --accent-glow: rgba(231, 162, 26, 0.30);
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commander — SF Events</title>
+  <meta name="description" content="Composer une commande SF Events : pack, options, total estimé et acompte de 50 %. Envoi de la demande par WhatsApp ou par email.">
+  <meta name="theme-color" content="#071A3E">
+  <meta name="author" content="SF GROUP">
+  <link rel="canonical" href="https://fredilainocenypouna-a11y.github.io/sf-group-web/events/commander.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../design-system/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../design-system/brand/favicon-128.png">
+  <link rel="apple-touch-icon" href="../design-system/brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SF Events">
+  <meta property="og:title" content="Commander — SF Events">
+  <meta property="og:description" content="Composer une commande SF Events : pack, options, total estimé et acompte de 50 %. Envoi de la demande par WhatsApp ou par email.">
+  <meta property="og:url" content="https://fredilainocenypouna-a11y.github.io/sf-group-web/events/commander.html">
+  <meta property="og:image" content="https://fredilainocenypouna-a11y.github.io/sf-group-web/design-system/brand/sf-group-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../design-system/css/tokens.css">
+  <link rel="stylesheet" href="../design-system/css/components.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-branch="events">
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="SF Events — accueil">
+        <img class="brand-logo" src="../design-system/brand/sf-group-logo-560.jpg" width="560" height="315" alt="Logo officiel SF GROUP">
+        <span class="brand-text"><strong>SF EVENTS</strong><small>Branche de SF GROUP</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu de navigation">
+        <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-menu"></use></svg><svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-close"></use></svg>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="commander.html" aria-current="page">Commander</a>
+        <details class="site-switcher">
+          <summary>Nos sites <svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-chevron"></use></svg></summary>
+          <div class="site-switcher-panel">
+          <a data-site="group" data-path="" href="../group/index.html"><span>SF GROUP</span><small>Groupe entrepreneurial</small></a>
+          <a data-site="digital" data-path="" href="../digital/index.html"><span>SF Digital Solutions</span><small>Logiciels et applications</small></a>
+          <a data-site="events" data-path="" href="../events/index.html" aria-current="true"><span>SF Events</span><small>Événementiel et créations musicales</small></a>
+          <a data-site="learning" data-path="" href="../learning/index.html"><span>SF Learning</span><small>Formation en ligne</small></a>
+          <a data-site="immobilier" data-path="" href="../immobilier/index.html"><span>SF Immobilier</span><small>Parcelles et terrains</small></a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+  <section class="page-head on-dark">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">SF Events</a><span aria-hidden="true">›</span><span>Commander</span></nav>
+      <span class="hero-tag"><span class="dot"></span>Commande</span>
+      <h1>Commander une création</h1>
+      <p>Choisissez votre pack et vos options : le récapitulatif et l'acompte (50 %) s'affichent automatiquement. Envoyez ensuite votre demande sur WhatsApp ou par email.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <form class="form panel" id="commande-form" aria-label="Préparer une commande SF Events">
+        <div class="field">
+          <label for="c-pack">Pack choisi</label>
+          <select id="c-pack" name="pack">
+            <option value="starter">Pack Starter — 5 000 FCFA</option>
+            <option value="personal">Pack Personal — 10 000 FCFA</option>
+            <option value="voice">Pack Voice — 20 000 FCFA</option>
+          </select>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px">
+          <legend style="font-size:.88rem;font-weight:700;color:var(--ink-soft);margin-bottom:8px">Options (facultatif)</legend>
+          <div class="option-checks">
+            <label class="check"><input class="opt" type="checkbox" data-label="Personnage" data-price="10000"><span>Personnage</span><b>+10 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Affiche" data-price="5000"><span>Affiche</span><b>+5 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Visualizer" data-price="10000"><span>Visualizer</span><b>+10 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Remix" data-price="5000"><span>Remix</span><b>+5 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Instrumental" data-price="3000"><span>Instrumental</span><b>+3 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Réécriture" data-price="5000"><span>Réécriture</span><b>+5 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Révision" data-price="3000"><span>Révision</span><b>+3 000 FCFA</b></label>
+            <label class="check"><input class="opt" type="checkbox" data-label="Clip IA" data-price="0" data-quote="1"><span>Clip IA <small style="display:block;color:var(--muted);font-weight:500">20 000 à 40 000 FCFA</small></span><b>Sur devis</b></label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-nom">Nom ou nom d'artiste</label>
+            <input id="c-nom" type="text" name="nom" autocomplete="name" placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="c-projet">Titre ou type de projet (facultatif)</label>
+            <input id="c-projet" type="text" name="projet" placeholder="Ex. : chanson anniversaire">
+          </div>
+        </div>
+        <label class="check">
+          <input id="c-autorisation" type="checkbox" name="autorisation">
+          <span>J'ai l'autorisation écrite de la personne dont la voix est utilisée (obligatoire si le projet utilise la voix d'un tiers).</span>
+        </label>
+        <p class="field-hint">Le site n'envoie et ne stocke aucune donnée. Les boutons ci-dessous préparent un message et ouvrent WhatsApp ou votre messagerie.</p>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="btn btn-primary btn-lg" id="cmd-wa" href="https://wa.me/242061090452?text=Bonjour%20SF%20Events%2C%20je%20souhaite%20passer%20commande." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-chat"></use></svg>Envoyer sur WhatsApp</a>
+          <a class="btn btn-ghost btn-lg" id="cmd-mail" href="mailto:fredipouna@gmail.com?subject=Commande%20SF%20Events"><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-mail"></use></svg>Envoyer par email</a>
+        </div>
+      </form>
+
+      <div>
+        <div class="panel">
+          <span class="eyebrow">Récapitulatif</span>
+          <h2 class="section-title" style="font-size:1.4rem">Votre estimation</h2>
+          <div class="estimate" aria-live="polite">
+            <div class="estimate-row"><span>Pack</span><strong id="est-pack">Starter - 5 000 FCFA</strong></div>
+            <div class="estimate-row"><span>Options</span><strong id="est-options">Aucune</strong></div>
+            <div class="estimate-row" id="est-quote" hidden><span>Clip IA</span><strong>Sur devis (20 000 à 40 000 FCFA)</strong></div>
+            <div class="estimate-row total"><span>Total estimé</span><strong id="est-total">5 000 FCFA</strong></div>
+            <div class="estimate-row"><span>Acompte à la commande (50 %)</span><strong id="est-depot">2 500 FCFA</strong></div>
+          </div>
+          <p class="field-hint" style="margin-top:12px">Le montant affiché est une estimation calculée à partir des tarifs publiés. Le montant final est confirmé avant le début de la création. Le clip IA est facturé sur devis (20 000 à 40 000 FCFA).</p>
+        </div>
+        <div class="note" style="margin-top:20px">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-mic"></use></svg>
+          <div><strong>Voix d'un tiers.</strong> Une autorisation écrite de la personne dont la voix est utilisée est obligatoire avant le début de la création.</div>
+        </div>
+        <div class="note note-neutral" style="margin-top:16px">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-clock"></use></svg>
+          <div><strong>Délai et acompte.</strong> 50 % à la commande. Livraison en 24 à 72 h.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo-plate" href="index.html" aria-label="SF GROUP — accueil">
+            <img src="../design-system/brand/sf-group-logo-560.jpg" width="560" height="315" alt="Logo officiel SF GROUP" loading="lazy">
+          </a>
+          <p>SF GROUP est un groupe entrepreneurial basé à Pointe-Noire (Congo) : logiciel, formation, immobilier, événementiel et créations musicales.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Les sites du groupe</h3>
+          <ul>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-layers"></use></svg><a data-site="group" data-path="" href="../group/index.html">SF GROUP</a></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-code"></use></svg><a data-site="digital" data-path="" href="../digital/index.html">SF Digital Solutions</a></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-music"></use></svg><a data-site="events" data-path="" href="../events/index.html" aria-current="true">SF Events</a></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-grad"></use></svg><a data-site="learning" data-path="" href="../learning/index.html">SF Learning</a></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-pin"></use></svg><a data-site="immobilier" data-path="" href="../immobilier/index.html">SF Immobilier</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-pin"></use></svg><span>Avenue des Esclaves, Arrondissement N°6 Ngoyo, Pointe-Noire, Congo</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-mail"></use></svg><a href="mailto:fredipouna@gmail.com">fredipouna@gmail.com</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-phone"></use></svg><a href="tel:+242061090452">+242 06 109 04 52</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-chat"></use></svg><a href="https://wa.me/242061090452" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Liens</h3>
+          <ul>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-external"></use></svg><a href="https://www.tiktok.com/@sfmusique" target="_blank" rel="noopener">TikTok @sfmusique</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-external"></use></svg><a href="https://fredilainocenypouna-a11y.github.io/sf-musique-site/" target="_blank" rel="noopener">Site SF MUSIQUE</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-external"></use></svg><a href="https://github.com/fredilainocenypouna-a11y" target="_blank" rel="noopener">GitHub de Fredilain Oceny Pouna</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="../design-system/icons.svg#i-info"></use></svg><a data-site="group" data-path="contact.html" href="../group/contact.html">Contact SF GROUP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> SF GROUP — Pointe-Noire, Congo. Tous droits réservés.</span>
+        <nav aria-label="Liens légaux">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Politique de confidentialité</a>
+          <a href="index.html">Accueil</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../config/sites.js"></script>
+  <script src="../design-system/js/sf.js" defer></script>
+  <script>
+(function () {
+  var PACKS = {
+    starter: { name: "Starter", price: 5000 },
+    personal: { name: "Personal", price: 10000 },
+    voice: { name: "Voice", price: 20000 }
+  };
+  var packEl = document.getElementById("c-pack");
+  var nomEl = document.getElementById("c-nom");
+  var projetEl = document.getElementById("c-projet");
+  var autoEl = document.getElementById("c-autorisation");
+  var optEls = Array.prototype.slice.call(document.querySelectorAll(".opt"));
+  var elPack = document.getElementById("est-pack");
+  var elOpts = document.getElementById("est-options");
+  var elTotal = document.getElementById("est-total");
+  var elDepot = document.getElementById("est-depot");
+  var elQuote = document.getElementById("est-quote");
+  var waBtn = document.getElementById("cmd-wa");
+  var mailBtn = document.getElementById("cmd-mail");
+  if (!packEl || !waBtn || !mailBtn) return;
+
+  function fmt(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  function update() {
+    var pack = PACKS[packEl.value] || PACKS.starter;
+    var optTotal = 0;
+    var optNames = [];
+    var quote = false;
+    optEls.forEach(function (el) {
+      if (!el.checked) return;
+      if (el.getAttribute("data-quote") === "1") {
+        quote = true;
+        optNames.push(el.getAttribute("data-label") + " (sur devis)");
+      } else {
+        var price = parseInt(el.getAttribute("data-price"), 10) || 0;
+        optTotal += price;
+        optNames.push(el.getAttribute("data-label") + " (+" + fmt(price) + " FCFA)");
+      }
+    });
+    var total = pack.price + optTotal;
+    var depot = Math.round(total / 2);
+    elPack.textContent = pack.name + " - " + fmt(pack.price) + " FCFA";
+    elOpts.textContent = optNames.length ? fmt(optTotal) + " FCFA" : "Aucune";
+    elTotal.textContent = fmt(total) + " FCFA" + (quote ? " + clip IA sur devis" : "");
+    elDepot.textContent = fmt(depot) + " FCFA";
+    elQuote.hidden = !quote;
+
+    var msg = "Bonjour SF Events,\n\nJe souhaite passer commande.\n" +
+      "Pack : " + pack.name + " (" + fmt(pack.price) + " FCFA)\n" +
+      "Options : " + (optNames.length ? optNames.join(", ") : "aucune") + "\n" +
+      "Total estime : " + fmt(total) + " FCFA" + (quote ? " (+ clip IA sur devis)" : "") + "\n" +
+      "Acompte a la commande (50 %) : " + fmt(depot) + " FCFA\n" +
+      "Nom / nom d'artiste : " + ((nomEl.value || "").trim() || "-") + "\n" +
+      "Projet : " + ((projetEl.value || "").trim() || "-") + "\n" +
+      "Autorisation ecrite pour la voix d'un tiers : " + (autoEl.checked ? "oui" : "non / non concerne") + "\n\n" +
+      "Merci de me confirmer les details.";
+    waBtn.href = "https://wa.me/242061090452?text=" + encodeURIComponent(msg);
+    mailBtn.href = "mailto:fredipouna@gmail.com?subject=" + encodeURIComponent("Commande SF Events - " + pack.name) + "&body=" + encodeURIComponent(msg);
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var wanted = params.get("pack");
+  if (wanted && PACKS[wanted]) packEl.value = wanted;
+
+  [packEl, nomEl, projetEl, autoEl].forEach(function (el) {
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
+  optEls.forEach(function (el) { el.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>
