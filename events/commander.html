@@ -231,12 +231,12 @@
     var msg = "Bonjour SF Events,\n\nJe souhaite passer commande.\n" +
       "Pack : " + pack.name + " (" + fmt(pack.price) + " FCFA)\n" +
       "Options : " + (optNames.length ? optNames.join(", ") : "aucune") + "\n" +
-      "Total estime : " + fmt(total) + " FCFA" + (quote ? " (+ clip IA sur devis)" : "") + "\n" +
-      "Acompte a la commande (50 %) : " + fmt(depot) + " FCFA\n" +
+      "Total estimé : " + fmt(total) + " FCFA" + (quote ? " (+ clip IA sur devis)" : "") + "\n" +
+      "Acompte à la commande (50 %) : " + fmt(depot) + " FCFA\n" +
       "Nom / nom d'artiste : " + ((nomEl.value || "").trim() || "-") + "\n" +
       "Projet : " + ((projetEl.value || "").trim() || "-") + "\n" +
-      "Autorisation ecrite pour la voix d'un tiers : " + (autoEl.checked ? "oui" : "non / non concerne") + "\n\n" +
-      "Merci de me confirmer les details.";
+      "Autorisation écrite pour la voix d'un tiers : " + (autoEl.checked ? "oui" : "non / non concerné") + "\n\n" +
+      "Merci de me confirmer les détails.";
     waBtn.href = "https://wa.me/242061090452?text=" + encodeURIComponent(msg);
     mailBtn.href = "mailto:fredipouna@gmail.com?subject=" + encodeURIComponent("Commande SF Events - " + pack.name) + "&body=" + encodeURIComponent(msg);
   }

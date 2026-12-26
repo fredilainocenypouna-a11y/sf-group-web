@@ -188,7 +188,7 @@
   if (!nom || !waBtn || !mailBtn) return;
   function val(el) { return (el.value || "").trim(); }
   function update() {
-    var msg = "Bonjour SF Digital Solutions,\n\nJe souhaite demander un devis.\nNom / structure : " + (val(nom) || "-") + "\nType de besoin : " + type.value + "\nDescription : " + (val(desc) || "-") + (val(delai) ? "\nDelai souhaite : " + val(delai) : "") + "\n\nMerci.";
+    var msg = "Bonjour SF Digital Solutions,\n\nJe souhaite demander un devis.\nNom / structure : " + (val(nom) || "-") + "\nType de besoin : " + type.value + "\nDescription : " + (val(desc) || "-") + (val(delai) ? "\nDélai souhaité : " + val(delai) : "") + "\n\nMerci.";
     waBtn.href = "https://wa.me/242061090452?text=" + encodeURIComponent(msg);
     mailBtn.href = "mailto:fredipouna@gmail.com?subject=" + encodeURIComponent("Demande de devis - SF Digital Solutions") + "&body=" + encodeURIComponent(msg);
   }

@@ -90,10 +90,6 @@ function plotArt(i) {
           <g fill="#E7A21A" opacity=".9">
             <rect x="392" y="30" width="9" height="52"/><path d="M401 30 l26 9 -26 9z"/>
           </g>
-          <g fill="#fff" opacity=".82" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">
-            <text x="30" y="42">VISUEL D'ILLUSTRATION</text>
-            <text x="30" y="60" opacity=".75" font-weight="500">Photo de l'annonce non disponible</text>
-          </g>
         </svg>`;
 }
 
@@ -103,7 +99,7 @@ function listingCard(l, i) {
     : plotArt(i);
   const badgeClass = l.badgeClass || "badge-dark";
   const badgeLabel = l.badge || "Visuel d'illustration";
-  const msg = "Bonjour SF Immobilier, je suis interesse(e) par l'annonce : " + l.title + " (" + l.loc + ") - " + fmt(l.price) + " FCFA. Merci de me donner plus d'informations.";
+  const msg = "Bonjour SF Immobilier, je suis intéressé(e) par l'annonce : " + l.title + " (" + l.loc + ") - " + fmt(l.price) + " FCFA. Merci de me donner plus d'informations.";
   return `<article class="listing" data-quartier="${l.quartier}" data-price="${l.price}" data-order="${l.order}" id="annonce-${l.id}">
         <div class="listing-media">
           ${media}

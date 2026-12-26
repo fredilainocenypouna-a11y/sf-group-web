@@ -37,7 +37,7 @@ const home = page({
   description: "SF Digital Solutions, branche logiciel de SF GROUP : SF MUSIQUE (centre multimédia), SF BIBLE, SF SENTINEL, SF CONNECT et SF PROTECT. Devis sur demande.",
   body: `${hero({
     tag: "Branche logiciel de SF GROUP",
-    title: "SF Digital Solutions, <em>la branche logiciel</em> de SF GROUP",
+    title: "SF Digital Solutions, <em>la branche logiciel</em> du groupe",
     lead: "SF Digital Solutions conçoit et édite les applications de SF GROUP : SF MUSIQUE (centre multimédia), SF BIBLE (lecture de la Bible), SF SENTINEL, SF CONNECT et SF PROTECT.",
     actions: `<a class="btn btn-primary btn-lg" href="produits.html">${icon("i-layers")}Découvrir les produits</a><a class="btn btn-ghost btn-lg" href="devis.html">${icon("i-send")}Demander un devis</a>`,
     facts: `<li>${icon("i-code")}Applications de bureau et mobiles</li><li>${icon("i-music")}SF MUSIQUE : sortie annoncée sur TikTok</li><li>${icon("i-send")}Devis sur demande</li>`
@@ -428,7 +428,7 @@ const DEVIS_SCRIPT = `<script>
   if (!nom || !waBtn || !mailBtn) return;
   function val(el) { return (el.value || "").trim(); }
   function update() {
-    var msg = "Bonjour SF Digital Solutions,\\n\\nJe souhaite demander un devis.\\nNom / structure : " + (val(nom) || "-") + "\\nType de besoin : " + type.value + "\\nDescription : " + (val(desc) || "-") + (val(delai) ? "\\nDelai souhaite : " + val(delai) : "") + "\\n\\nMerci.";
+    var msg = "Bonjour SF Digital Solutions,\\n\\nJe souhaite demander un devis.\\nNom / structure : " + (val(nom) || "-") + "\\nType de besoin : " + type.value + "\\nDescription : " + (val(desc) || "-") + (val(delai) ? "\\nDélai souhaité : " + val(delai) : "") + "\\n\\nMerci.";
     waBtn.href = "https://wa.me/242061090452?text=" + encodeURIComponent(msg);
     mailBtn.href = "mailto:fredipouna@gmail.com?subject=" + encodeURIComponent("Demande de devis - SF Digital Solutions") + "&body=" + encodeURIComponent(msg);
   }

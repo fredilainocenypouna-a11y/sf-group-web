@@ -11,7 +11,7 @@ const home = page({
   description: "SF GROUP réunit quatre branches à Pointe-Noire : SF Digital Solutions (logiciel), SF Learning (formation), SF Immobilier (parcelles et terrains) et SF Events (événementiel et créations musicales).",
   body: `${hero({
     tag: "Groupe entrepreneurial · Pointe-Noire, Congo",
-    title: "SF GROUP, un groupe entrepreneurial, <em>quatre branches</em>",
+    title: "SF GROUP, <em>quatre branches</em> à Pointe-Noire",
     lead: "SF GROUP réunit quatre branches à Pointe-Noire, en République du Congo : SF Digital Solutions (logiciels), SF Learning (formation), SF Immobilier (parcelles et terrains) et SF Events (événementiel et créations musicales).",
     actions: `<a class="btn btn-primary btn-lg" href="#branches">${icon("i-layers")}Découvrir les branches</a><a class="btn btn-ghost btn-lg" href="contact.html">${icon("i-mail")}Nous contacter</a>`,
     facts: `<li>${icon("i-pin")}Pointe-Noire, Congo</li><li>${icon("i-layers")}4 branches</li><li>${icon("i-code")}5 produits numériques</li>`
