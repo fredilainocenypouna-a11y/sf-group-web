@@ -1,6 +1,6 @@
 # SF GROUP — Rapport d'audit, d'architecture et de mise en ligne
 
-**Date :** 27 décembre 2026
+**Date :** 28 décembre 2026 (mise à jour : nuit 2 — voir §9)
 **Dépôt :** https://github.com/fredilainocenypouna-a11y/sf-group-web
 **Site (accès unique) :** https://fredilainocenypouna-a11y.github.io/sf-group-web/ → redirige vers le site SF GROUP
 
@@ -121,7 +121,7 @@ sf-group-web/
 - **SF Digital Solutions** : services documentés (applications de bureau, multimédia, mobiles), 5 fiches produits avec statut, 12 captures SF MUSIQUE 5.0, capture SF BIBLE, visuel SF PROTECT, portfolio, page Devis.
 - **SF Events** : packs Starter 5 000, Personal 10 000, Voice 20 000 FCFA ; options Personnage 10 000, Affiche 5 000, Visualizer 10 000, Remix 5 000, Instrumental 3 000, Réécriture 5 000, Révision 3 000, Clip IA 20 000 à 40 000 FCFA sur devis ; 50 % à la commande ; délai 24 à 72 h ; autorisation écrite pour la voix d'un tiers ; page Commander avec estimation.
 - **SF Learning** : branche formation en ligne, catalogue en cours de publication, contacts WhatsApp / email / adresse.
-- **SF Immobilier** : les 6 annonces avec prix d'origine, l'affiche officielle Luango et ses informations, illustrations pour les 5 annonces sans photo, avertissements sur la source et la confirmation avant engagement, contact WhatsApp / téléphone.
+- **SF Immobilier** : les 6 annonces avec prix d'origine, l'affiche officielle Luango et ses informations, photos d'illustration libres de droits pour les 5 annonces sans photo (voir §9.1), avertissements sur la source et la confirmation avant engagement, contact WhatsApp / téléphone.
 
 ---
 
@@ -155,4 +155,81 @@ sf-group-web/
 - `bun tools/check.mjs` : 25 pages, 1 481 liens internes, 37 icônes du sprite, **0 erreur** (liens, scripts, balises clés, unicité du `h1`).
 - En ligne : racine et 5 sites HTTP 200 ; 25 pages et ressources (CSS, JS, icônes, logo, 12 captures, visuels, affiche) HTTP 200.
 - Navigateur (27/12/2026) : rendu contrôlé sur SF GROUP (accueil), SF Immobilier (accueil + annonces), SF Digital Solutions (produits), SF Events (commande : pack Voice présélectionné, Personnage + Affiche + Clip IA → total 35 000 FCFA + clip IA sur devis, acompte 17 500 FCFA), menu mobile à 390 px (ouverture/fermeture, `aria-expanded`).
+- Non vérifié : l'envoi réel des messages WhatsApp et email (ouverture de l'application externe), le rendu sur tous les navigateurs et tailles d'écran.
+
+---
+
+## 9. Nuit 2 — visuels, fondateur, domaines et sécurité (28 décembre 2026)
+
+### 9.1 Visuels remplacés
+
+| Site / page | Avant | Après |
+|-------------|-------|-------|
+| SF Immobilier — 5 annonces sans photo | illustrations vectorielles abstraites (parcelle tracée en SVG) | 5 photos libres de droits (`terrain-1.webp` à `terrain-5.webp`), badge « Visuel d'illustration », mention « ne correspond pas au bien annoncé » |
+| SF Digital — fiches SF SENTINEL et SF CONNECT | panneaux `product-art` (icône sur dégradé) | photos d'illustration (salle de serveurs ; câbles réseau), badge « Visuel d'illustration » + légende « ne représente pas le produit » |
+| SF Digital — SF PROTECT (fiche et portfolio) | image raster `sf-protect.webp` | fichier officiel `digital/assets/sf-protect.svg` repris tel quel |
+| SF GROUP — À propos | aucune photo | photo de rue de Pointe-Noire (`design-system/photos/pointe-noire.webp`) |
+| SF GROUP — Accueil | aucune photo | photo de Pointe-Noire intégrée à la page À propos uniquement ; pas de photo sur l'accueil |
+| SF Digital — Accueil | aucune photo | photo « atelier » (écran de code, `digital/assets/atelier.webp`) |
+| SF Events — Accueil | aucune photo | 2 photos (`studio.webp`, `band.webp`) + mention « ne représentent pas des réalisations de SF Events » |
+| SF Learning — Accueil | aucune photo | 2 photos (`apprentissage.webp`, `classe.webp`) |
+| Les 5 sites | motif de grille technique en fond de héros | supprimé ; dégradé bleu nuit et lueur d'accent conservés |
+| Sprite d'icônes | symbole `i-sparkles` (étincelles) inutilisé | supprimé (36 icônes) |
+
+- Le logo officiel SF GROUP n'a pas été modifié : mêmes fichiers dans `design-system/brand/`.
+- Les icônes fonctionnelles (menu, contact, etc.) sont des tracés SVG originaux conservés.
+- Les captures SF MUSIQUE 5.0, la capture SF BIBLE et l'affiche officielle Luango sont conservées telles quelles.
+- Crédits complets (auteur, licence, source) : `design-system/photos/CREDITS.md` et section « Crédits photos » des mentions légales des 5 sites.
+
+### 9.2 Fondateur
+
+Fredilain Oceny POUNA est présenté comme fondateur de SF GROUP :
+
+- bloc « Fondateur » sur les 5 accueils et sur `group/a-propos.html` ;
+- section « Fondateur » dans les mentions légales des 5 sites ;
+- lien LinkedIn `https://www.linkedin.com/in/fredilain-oceny-pouna` dans le bloc fondateur et dans le pied de page des 5 sites.
+
+Bio publiée, sans date de création, chiffre d'affaires ni nombre de clients : « Fredilain Oceny POUNA est le fondateur de SF GROUP, groupe entrepreneurial basé à Pointe-Noire, en République du Congo. Il dirige les quatre branches du groupe : SF Digital Solutions, SF Events, SF Learning et SF Immobilier. »
+
+Aucune photo portrait n'étant fournie, le bloc utilise les initiales « FP » (pas de photo inventée).
+
+### 9.3 Domaines proposés (vérification du 28 décembre 2026 — rien acheté)
+
+| Usage | Domaine proposé | Disponibilité | Prix annuel indicatif |
+|-------|-----------------|---------------|-----------------------|
+| SF GROUP | `sfgroup.cg` | libre selon DNS (NXDOMAIN, à confirmer à la commande) | 225 € HT (nic.cg) ≈ 147 590 FCFA |
+| SF Digital Solutions | `sfdigital.cg` | libre selon DNS (NXDOMAIN) | 225 € HT (nic.cg) |
+| SF Digital Solutions (alternative) | `sfgroupdigital.com` | libre (RDAP Verisign 404) | ≈ 10 à 19 € HT/an |
+| SF Events | `sfevents.cg` | libre selon DNS (NXDOMAIN) | 225 € HT (nic.cg) |
+| SF Learning | `sflearning.cg` | libre selon DNS (NXDOMAIN) | 225 € HT (nic.cg) |
+| SF Immobilier | `sfimmobilier.cg` | libre selon DNS (NXDOMAIN) | 225 € HT (nic.cg) |
+
+Sources et précisions :
+
+- `.cg` : registre officiel DNSAfrica / ARPCE (`nic.cg/index.php/price.html`) : 225 € première année et 225 €/an au renouvellement. Comparateurs (décembre 2026) : Regery ≈ 299,99 $/an, Netim 353 $/an, INWX 360 $/an. La disponibilité `.cg` n'est pas interrogeable en WHOIS/RDAP public : elle est déduite de l'absence d'enregistrement DNS (NXDOMAIN) et doit être confirmée à la commande.
+- `.com` : `sfgroup.com`, `sflearning.com`, `sfimmobilier.com` et `sfevents.com` sont déjà enregistrés (RDAP Verisign 200). `sfgroupdigital.com` est libre. Prix indicatif : ≈ 10,19 € HT la première année puis ≈ 17,15 € TTC/an (OVHcloud, décembre 2026) ; Netim 19 $ HT/an ; Namecheap 12,08 $ la première année puis 19,98 $/an.
+- `.africa` : `sfgroup.africa`, `sfevents.africa`, `sflearning.africa`, `sfimmobilier.africa` n'ont pas de fiche RDAP (probablement libres, à confirmer). Prix indicatif : ≈ 21,50 $ la première année puis 24 $ HT/an (Netim) ; ≈ 15 $/an (Hover).
+- Budget indicatif pour les 5 domaines `.cg` : 1 125 € HT/an, soit ≈ 737 950 FCFA. `config/sites.js` n'est pas modifié tant qu'aucun domaine n'est acheté.
+
+### 9.4 Hébergement
+
+GitHub Pages est conservé : le déploiement Freebuff (Sites) exige un compte Freebuff lié et la création d'un projet dans cet espace, alors que GitHub Pages est déjà en place, gratuit, avec HTTPS forcé et prêt pour un domaine propre.
+
+### 9.5 Audit sécurité
+
+| Point | État / correction |
+|-------|--------------------|
+| HTTPS | HTTPS actif ; redirection HTTP → HTTPS en 301 ; HSTS `max-age=31556952` envoyé par GitHub Pages. |
+| En-têtes de sécurité | GitHub Pages n'envoie ni CSP, ni X-Frame-Options, ni X-Content-Type-Options, ni Referrer-Policy, ni Permissions-Policy. Ajout dans les 25 pages : CSP via meta (`default-src 'self'`, scripts intégrés autorisés par empreinte SHA-256, `style-src 'self' 'unsafe-inline'` pour les styles en attribut, `img-src 'self' data:`, `object-src 'none'`, `base-uri 'self'`, `frame-src 'none'`, `form-action 'self' mailto: https://wa.me`) et `Referrer-Policy: strict-origin-when-cross-origin`. Limite : `X-Frame-Options`, `frame-ancestors` et `Permissions-Policy` ne s'appliquent pas via meta sur GitHub Pages ; à ajouter chez un proxy/hébergeur (Cloudflare) lors du passage aux domaines propres. |
+| Secrets et clés | Aucun secret, clé ou jeton dans le dépôt. `tools/check.mjs` analyse désormais les fichiers html/css/js/mjs/md/svg/json (jetons GitHub, Stripe, Google, clés privées, mots de passe). |
+| Formulaires | Aucun serveur, aucun champ caché, aucun attribut `action`. La touche Entrée ne soumet plus le formulaire (`preventDefault` ajouté sur les formulaires Devis et Commander) : aucune donnée ne part dans l'URL. Lien vers la politique de confidentialité ajouté près des formulaires. Les messages ne partent que par WhatsApp ou email, à l'initiative de l'utilisateur. |
+| Liens externes | Tous les liens `target="_blank"` portent `rel="noopener noreferrer"` (vérifié par `tools/check.mjs`). |
+| Poids des pages | HTML 3,8 à 5,4 Ko gzippé ; CSS 8,2 Ko gzippé (1,2 + 7,0) ; JS 1,4 Ko gzippé ; logo 12,6 Ko ; photos WebP 12 à 98 Ko. Accueil SF GROUP ≈ 30 Ko hors images ; SF Immobilier avec ses 6 visuels ≈ 0,55 Mo. Dépôt suivi : 2,12 Mo (81 fichiers). |
+| RGPD (minimal) | Les 5 politiques de confidentialité précisent : responsable du traitement (SF GROUP / Fredilain Oceny POUNA), finalité et base légale (consentement), destinataires et transferts (WhatsApp/Meta, messagerie email), durée de conservation, droits, contact. Aucun cookie, traceur, outil de mesure ni collecte cachée. Crédits photos et licences dans les mentions légales. |
+
+### 9.6 Vérifications de la nuit 2
+
+- `bun tools/build.mjs` : 25 pages générées.
+- `bun tools/check.mjs` : 25 pages, 1 562 liens internes, 36 icônes, 0 erreur (liens, scripts, CSP et empreintes, `h1`, images, `rel`, secrets, formulaires).
+- Navigateur (Chromium local, 28/12/2026) : SF GROUP (accueil, mobile 390 px : menu ouvert, `aria-expanded="true"`, aucun débordement horizontal), À propos (photo Pointe-Noire + bloc fondateur + LinkedIn), SF Digital produits (visuel officiel SF PROTECT, photos SENTINEL/CONNECT chargées, 0 `product-art`), SF Events commander (pack Voice présélectionné ; Personnage + Affiche + Clip IA → 35 000 FCFA + clip IA sur devis, acompte 17 500 FCFA), Devis (liens WhatsApp et email générés avec les accents), SF Immobilier (6 visuels chargés, filtre Ngoyo → 3 annonces, tri croissant 9 / 12 / 40 M FCFA), SF Learning (2 photos + fondateur), 0 erreur console.
 - Non vérifié : l'envoi réel des messages WhatsApp et email (ouverture de l'application externe), le rendu sur tous les navigateurs et tailles d'écran.

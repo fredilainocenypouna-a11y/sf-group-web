@@ -1,7 +1,7 @@
 /* SF GROUP — site institutionnel (group/) */
 import {
   page, hero, pageHead, branchCards, ctaBand, icon, ext, siteLink, wa, CONTACT,
-  legalMentions, legalPrivacy, BRANCHES
+  legalMentions, legalPrivacy, BRANCHES, founderBlock, founderSection, illustrationFigure
 } from "../lib/layout.mjs";
 
 const home = page({
@@ -118,6 +118,8 @@ const home = page({
     </div>
   </section>
 
+${founderSection({ alt: true })}
+
 ${ctaBand()}`
 });
 
@@ -158,6 +160,29 @@ const about = page({
         <div class="stat"><strong>4</strong><span>branches : digital, events, learning, immobilier</span></div>
         <div class="stat"><strong>5</strong><span>produits numériques signés SF Digital Solutions</span></div>
         <div class="stat"><strong>Pointe-Noire</strong><span>siège du groupe, en République du Congo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="fondateur">
+    <div class="wrap">
+      ${founderBlock()}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap photo-band">
+      ${illustrationFigure({ src: "../design-system/photos/pointe-noire.webp", alt: "Vue d'une rue de Pointe-Noire, République du Congo", caption: "Pointe-Noire, République du Congo — photo d'illustration (ArnoBOUJIKA, CC BY 4.0, Wikimedia Commons).", width: 960, height: 720 })}
+      <div>
+        <span class="eyebrow">Pointe-Noire, Congo</span>
+        <h2 class="section-title">Basé à Pointe-Noire</h2>
+        <div class="prose">
+          <p>SF GROUP est un groupe entrepreneurial basé à Pointe-Noire, en République du Congo. Son siège se trouve à ${CONTACT.address}.</p>
+          <p>Le groupe y réunit quatre branches : SF Digital Solutions (logiciel), SF Events (événementiel et créations musicales), SF Learning (formation en ligne) et SF Immobilier (parcelles et terrains).</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contact.html">${icon("i-mail")}Nous contacter</a>
+        </div>
       </div>
     </div>
   </section>

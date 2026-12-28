@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const folders = ["group", "digital", "events", "learning", "immobilier"];
@@ -47,6 +48,27 @@ for (const folder of folders) {
       }
     }
 
+    const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    if (!csp) errors.push(`${folder}/${f}: manque la politique de sécurité (CSP)`);
+    else {
+      for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+        const h = "'sha256-" + createHash("sha256").update(m[1], "utf8").digest("base64") + "'";
+        if (!csp[1].includes(h)) errors.push(`${folder}/${f}: script inline absent de la CSP`);
+      }
+    }
+    if (!html.includes('name="referrer"')) errors.push(`${folder}/${f}: manque la politique de référent`);
+    if (/<form[^>]*\saction=/.test(html)) errors.push(`${folder}/${f}: formulaire avec action`);
+    if (/type="hidden"/.test(html)) errors.push(`${folder}/${f}: champ caché dans un formulaire`);
+    for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+      if (!/rel="[^"]*noopener[^"]*noreferrer|rel="[^"]*noreferrer[^"]*noopener/.test(m[0])) {
+        errors.push(`${folder}/${f}: lien externe sans rel noopener noreferrer`);
+      }
+    }
+    if (f === "mentions-legales.html") {
+      if (!html.includes("linkedin.com/in/fredilain-oceny-pouna")) errors.push(`${folder}/${f}: LinkedIn du fondateur absent`);
+      if (!html.includes("Fredilain Oceny POUNA")) errors.push(`${folder}/${f}: nom du fondateur absent`);
+    }
+
     const required = [
       "<title>", 'name="description"', 'rel="canonical"', '<main id="contenu">',
       'class="site-header"', 'class="site-footer"', "../config/sites.js",
@@ -60,6 +82,30 @@ for (const folder of folders) {
     if (h1Count !== 1) errors.push(`${folder}/${f}: ${h1Count} balise(s) h1`);
   }
 }
+
+/* Contrôle : aucun secret ni clé dans les fichiers texte du dépôt */
+const secretPatterns = [
+  /gh[pous]_[A-Za-z0-9]{20,}/,
+  /github_pat_[A-Za-z0-9_]{20,}/,
+  /sk_live_[A-Za-z0-9]{10,}/,
+  /AIza[0-9A-Za-z_-]{30,}/,
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /(?:api[_-]?key|secret|mot de passe|password)\s*[:=]\s*["'][^"']{8,}["']/i
+];
+function scanDir(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) scanDir(full);
+    else if (/\.(html|css|js|mjs|md|svg|json)$/i.test(entry.name)) {
+      const text = readFileSync(full, "utf8");
+      for (const re of secretPatterns) {
+        if (re.test(text)) errors.push(`${full.slice(root.length + 1)}: motif de secret détecté (${re.source.slice(0, 24)}…)`);
+      }
+    }
+  }
+}
+scanDir(root);
 
 console.log(`Pages vérifiées : ${pages} · liens internes : ${links} · icônes du sprite : ${symbolIds.size}`);
 if (errors.length) {

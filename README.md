@@ -21,9 +21,10 @@ sf-group-web/
 ├── config/sites.js            → URLs des 5 sites (configurable)
 ├── design-system/
 │   ├── brand/                 → logo officiel SF GROUP (copie non modifiée + versions web)
+│   ├── photos/                → photos d'illustration libres de droits + CREDITS.md (auteurs, licences, sources)
 │   ├── css/tokens.css         → palette, typographie, espacements, accents par branche
 │   ├── css/components.css     → boutons, cartes, navigation, pied de page, tarifs, annonces…
-│   ├── icons.svg              → jeu d'icônes original (sprite SVG)
+│   ├── icons.svg              → jeu d'icônes original (sprite SVG, 36 icônes)
 │   ├── js/sf.js               → menu mobile, liens configurés, animations
 │   └── README.md              → règles d'usage du logo et du design system
 ├── group/                     → 6 pages + 2 pages légales
@@ -47,12 +48,14 @@ Au chargement, `design-system/js/sf.js` remplace le `href` par `SF_CONFIG.sites[
 Pour passer sur les domaines définitifs, modifiez `config/sites.js` :
 
 ```js
-group:      { url: "https://groupe.sf-group.cg/" },
-digital:    { url: "https://digital.sf-group.cg/" },
-events:     { url: "https://events.sf-group.cg/" },
-learning:   { url: "https://learning.sf-group.cg/" },
-immobilier: { url: "https://immobilier.sf-group.cg/" }
+group:      { url: "https://sfgroup.cg/" },
+digital:    { url: "https://sfdigital.cg/" },
+events:     { url: "https://sfevents.cg/" },
+learning:   { url: "https://sflearning.cg/" },
+immobilier: { url: "https://sfimmobilier.cg/" }
 ```
+
+Ces domaines sont proposés dans `RAPPORT.md` §9.3 ; ils ne sont pas encore achetés, `config/sites.js` pointe toujours vers GitHub Pages.
 
 ## Prévisualiser en local
 
@@ -74,6 +77,13 @@ Deux possibilités :
 bun tools/build.mjs
 ```
 
+## Sécurité
+
+- HTTPS forcé par GitHub Pages (HSTS).
+- Chaque page porte une politique de sécurité du contenu (CSP) avec empreintes SHA-256 pour les scripts intégrés, et une politique de référent `strict-origin-when-cross-origin`.
+- Aucun secret, aucune clé ni aucun jeton dans le dépôt ; `tools/check.mjs` le vérifie.
+- Formulaires sans serveur, sans champ caché et sans attribut `action`.
+
 ## Publier
 
 GitHub Pages sert la branche `main`, dossier racine (`/`) :
@@ -92,6 +102,8 @@ Le déploiement prend environ une minute.
 - Les produits en développement sont signalés « En développement » ou « Bientôt disponible ».
 - Les produits SF MUSIQUE, SF BIBLE, SF SENTINEL, SF CONNECT et SF PROTECT sont présentés comme des produits de SF Digital Solutions, jamais comme des entreprises indépendantes.
 - Le logo officiel SF GROUP n'est jamais redessiné, déformé ni remplacé.
-- Les formulaires (devis, commande) ne stockent rien : ils préparent un message WhatsApp ou email.
+- Les photos d'illustration sont libres de droits, créditées dans `design-system/photos/CREDITS.md` et dans les mentions légales ; elles portent la mention « Visuel d'illustration » et ne représentent jamais un bien, un produit ou une réalisation de SF GROUP.
+- Fredilain Oceny POUNA est présenté comme fondateur de SF GROUP (Pointe-Noire, Congo), sans date de création, chiffre d'affaires ni nombre de clients inventé. LinkedIn : https://www.linkedin.com/in/fredilain-oceny-pouna
+- Les formulaires (devis, commande) ne stockent rien : ils préparent un message WhatsApp ou email. La touche Entrée ne soumet pas le formulaire.
 
 Voir `RAPPORT.md` pour l'audit complet et la liste des informations à fournir.

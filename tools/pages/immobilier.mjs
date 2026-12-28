@@ -1,7 +1,7 @@
 /* SF Immobilier — annonces de parcelles et terrains (immobilier/) */
 import {
   page, hero, pageHead, icon, ext, wa, CONTACT,
-  legalMentions, legalPrivacy
+  legalMentions, legalPrivacy, founderSection
 } from "../lib/layout.mjs";
 
 function fmt(n) {
@@ -16,6 +16,8 @@ const LISTINGS = [
     loc: "Ngoyo",
     title: "Parcelle à Ngoyo",
     price: 9000000,
+    image: "assets/terrain-1.webp",
+    alt: "Illustration : prairie clôturée, photo libre de droits (ne correspond pas au bien annoncé)",
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -25,6 +27,8 @@ const LISTINGS = [
     loc: "Ngoyo, marché central",
     title: "Parcelle — Ngoyo, marché central",
     price: 12000000,
+    image: "assets/terrain-2.webp",
+    alt: "Illustration : champ vert traversé par un chemin, photo libre de droits (ne correspond pas au bien annoncé)",
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -48,6 +52,8 @@ const LISTINGS = [
     loc: "Pointe-Noire",
     title: "Parcelle de 500 m² avec construction existante",
     price: 10500000,
+    image: "assets/terrain-3.webp",
+    alt: "Illustration : clairière au bord d'une rivière, photo libre de droits (ne correspond pas au bien annoncé)",
     meta: "Parcelle de 500 m² avec construction existante.",
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
@@ -58,6 +64,8 @@ const LISTINGS = [
     loc: "Ngoyo centrale",
     title: "Parcelle — Ngoyo centrale",
     price: 40000000,
+    image: "assets/terrain-4.webp",
+    alt: "Illustration : champ fauché bordé d'arbres, photo libre de droits (ne correspond pas au bien annoncé)",
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -67,36 +75,14 @@ const LISTINGS = [
     loc: "Quartier 11 Morts",
     title: "Parcelle — Quartier 11 Morts",
     price: 5000000,
+    image: "assets/terrain-5.webp",
+    alt: "Illustration : vallée verdoyante, photo libre de droits (ne correspond pas au bien annoncé)",
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   }
 ];
 
-function plotArt(i) {
-  return `<svg class="art" viewBox="0 0 480 300" role="img" aria-label="Illustration : parcelle délimitée">
-          <defs>
-            <linearGradient id="pg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F3272"/><stop offset="1" stop-color="#040D20"/></linearGradient>
-            <linearGradient id="pl${i}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E7A21A" stop-opacity="0"/><stop offset="1" stop-color="#E7A21A" stop-opacity=".32"/></linearGradient>
-          </defs>
-          <rect width="480" height="300" fill="url(#pg${i})"/>
-          <path d="M0 215 L480 160 L480 300 L0 300Z" fill="url(#pl${i})"/>
-          <g stroke="#E7A21A" stroke-width="3" fill="none" stroke-linejoin="round">
-            <path d="M118 188 L250 116 L382 148 L392 196 L262 232 L126 216 Z"/>
-            <path d="M184 152 L197 224" stroke-dasharray="6 7" stroke-width="2" opacity=".8"/>
-            <path d="M316 132 L327 214" stroke-dasharray="6 7" stroke-width="2" opacity=".8"/>
-          </g>
-          <g fill="#fff">
-            <circle cx="118" cy="188" r="6"/><circle cx="250" cy="116" r="6"/><circle cx="382" cy="148" r="6"/><circle cx="392" cy="196" r="6"/><circle cx="262" cy="232" r="6"/><circle cx="126" cy="216" r="6"/>
-          </g>
-          <g fill="#E7A21A" opacity=".9">
-            <rect x="392" y="30" width="9" height="52"/><path d="M401 30 l26 9 -26 9z"/>
-          </g>
-        </svg>`;
-}
-
-function listingCard(l, i) {
-  const media = l.image
-    ? `<img src="${l.image}" loading="lazy" alt="${l.alt}">`
-    : plotArt(i);
+function listingCard(l) {
+  const media = `<img src="${l.image}" width="960" height="540" loading="lazy" alt="${l.alt}">`;
   const badgeClass = l.badgeClass || "badge-dark";
   const badgeLabel = l.badge || "Visuel d'illustration";
   const msg = "Bonjour SF Immobilier, je suis intéressé(e) par l'annonce : " + l.title + " (" + l.loc + ") - " + fmt(l.price) + " FCFA. Merci de me donner plus d'informations.";
@@ -168,7 +154,7 @@ const home = page({
       </div>
       <div class="note note-neutral" style="margin-bottom:24px">
         ${icon("i-info")}
-        <div><strong>Source des annonces.</strong> Les prix et descriptions reprennent les annonces publiées sur Facebook Marketplace (SF Groupp) et l'affiche officielle Luango. Aucun prix ni aucune description n'a été modifié.</div>
+        <div><strong>Source des annonces.</strong> Les prix et descriptions reprennent les annonces publiées sur Facebook Marketplace (SF Groupp) et l'affiche officielle Luango. Aucun prix ni aucune description n'a été modifié. Les visuels sans photo réelle sont des photos d'illustration libres de droits.</div>
       </div>
       <div class="filter-bar">
         <label for="f-quartier">Quartier</label>
@@ -188,7 +174,7 @@ const home = page({
         <span class="filter-count" id="listing-count" aria-live="polite">6 annonces affichées</span>
       </div>
       <div class="listing-grid" id="listing-grid">
-      ${LISTINGS.map((l, i) => listingCard(l, i + 1)).join("\n      ")}
+      ${LISTINGS.map((l) => listingCard(l)).join("\n      ")}
       </div>
     </div>
   </section>
@@ -208,7 +194,7 @@ const home = page({
         <article class="card reveal">
           <span class="card-icon">${icon("i-image")}</span>
           <h3>Photos</h3>
-          <p>Les photos des annonces Marketplace ne sont pas encore disponibles sur ce site. Cinq annonces affichent un visuel d'illustration créé pour SF GROUP ; l'annonce Luango utilise l'affiche officielle.</p>
+          <p>Les photos réelles des annonces Marketplace ne sont pas encore disponibles sur ce site. Cinq annonces affichent une photo d'illustration libre de droits, signalée par le badge « Visuel d'illustration » : elle ne correspond pas au bien annoncé. L'annonce Luango utilise l'affiche officielle.</p>
         </article>
         <article class="card reveal">
           <span class="card-icon">${icon("i-shield")}</span>
@@ -245,7 +231,9 @@ const home = page({
         <div>Le second numéro affiché sur l'affiche Luango est le +242 05 303 07 30.</div>
       </div>
     </div>
-  </section>`
+  </section>
+
+${founderSection({ alt: true })}`
 });
 
 export const pages = {

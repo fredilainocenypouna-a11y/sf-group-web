@@ -1,7 +1,7 @@
 /* SF Events — événementiel et créations musicales (events/) */
 import {
   page, hero, pageHead, ctaBand, icon, ext, wa, CONTACT,
-  legalMentions, legalPrivacy
+  legalMentions, legalPrivacy, founderSection, illustrationFigure
 } from "../lib/layout.mjs";
 
 function fmt(n) {
@@ -117,6 +117,22 @@ const home = page({
     </div>
   </section>
 
+  <section class="section section-alt" id="en-images">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">En images</span>
+        <h2 class="section-title">Créations musicales et scène</h2>
+        <p class="section-lead">Photos d'illustration uniquement : elles ne représentent pas des réalisations de SF Events.</p>
+      </div>
+      <div class="photo-duo">
+        ${illustrationFigure({ src: "assets/studio.webp", alt: "Microphone de scène sous les lumières", caption: "Microphone sur scène — photo d'illustration (Freestocks.org, CC0, StockSnap).", width: 960, height: 640 })}
+        ${illustrationFigure({ src: "assets/band.webp", alt: "Groupe de musiciens en concert", caption: "Groupe sur scène — photo d'illustration (Michael Mongin, CC0, StockSnap).", width: 960, height: 636 })}
+      </div>
+    </div>
+  </section>
+
+${founderSection()}
+
 ${ctaBand({ title: "Une question sur un pack ?", text: "Écrivez à SF Events sur WhatsApp ou par email : le détail du pack et le délai sont confirmés avant la commande." })}`
 });
 
@@ -139,6 +155,7 @@ const COMMANDER_SCRIPT = `<script>
   var elQuote = document.getElementById("est-quote");
   var waBtn = document.getElementById("cmd-wa");
   var mailBtn = document.getElementById("cmd-mail");
+  var form = document.getElementById("commande-form");
   if (!packEl || !waBtn || !mailBtn) return;
 
   function fmt(n) {
@@ -184,6 +201,8 @@ const COMMANDER_SCRIPT = `<script>
   var params = new URLSearchParams(window.location.search);
   var wanted = params.get("pack");
   if (wanted && PACKS[wanted]) packEl.value = wanted;
+
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); update(); });
 
   [packEl, nomEl, projetEl, autoEl].forEach(function (el) {
     el.addEventListener("input", update);
@@ -237,7 +256,7 @@ const commander = page({
           <input id="c-autorisation" type="checkbox" name="autorisation">
           <span>J'ai l'autorisation écrite de la personne dont la voix est utilisée (obligatoire si le projet utilise la voix d'un tiers).</span>
         </label>
-        <p class="field-hint">Le site n'envoie et ne stocke aucune donnée. Les boutons ci-dessous préparent un message et ouvrent WhatsApp ou votre messagerie.</p>
+        <p class="field-hint">Le site n'envoie et ne stocke aucune donnée. Les boutons ci-dessous préparent un message et ouvrent WhatsApp ou votre messagerie. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
         <div class="hero-actions" style="margin-top:0">
           <a class="btn btn-primary btn-lg" id="cmd-wa" ${ext(wa("Bonjour SF Events, je souhaite passer commande."))}>${icon("i-chat")}Envoyer sur WhatsApp</a>
           <a class="btn btn-ghost btn-lg" id="cmd-mail" href="mailto:${CONTACT.email}?subject=Commande%20SF%20Events">${icon("i-mail")}Envoyer par email</a>

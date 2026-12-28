@@ -1,7 +1,7 @@
 /* SF Learning — branche formation (learning/) */
 import {
   page, hero, pageHead, ctaBand, icon, ext, wa, CONTACT,
-  legalMentions, legalPrivacy
+  legalMentions, legalPrivacy, founderSection, illustrationFigure
 } from "../lib/layout.mjs";
 
 const WA_LEARNING = wa("Bonjour SF Learning, je souhaite des informations sur les formations disponibles et les tarifs.");
@@ -51,7 +51,21 @@ const home = page({
     </div>
   </section>
 
-  <section class="section section-alt" id="contact">
+  <section class="section section-alt" id="en-images">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">En images</span>
+        <h2 class="section-title">Apprendre en ligne</h2>
+        <p class="section-lead">Photos d'illustration : elles ne représentent pas des formations proposées par SF Learning.</p>
+      </div>
+      <div class="photo-duo">
+        ${illustrationFigure({ src: "assets/apprentissage.webp", alt: "Personne travaillant sur un ordinateur portable", caption: "Apprentissage sur ordinateur — photo d'illustration (Kristin Hardwick, CC0, StockSnap).", width: 960, height: 640 })}
+        ${illustrationFigure({ src: "assets/classe.webp", alt: "Élèves dans une salle de classe", caption: "Salle de classe — photo d'illustration (Harrison Keely, CC BY 4.0, Wikimedia Commons).", width: 960, height: 720 })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Contact</span>
@@ -74,6 +88,8 @@ const home = page({
       </div>
     </div>
   </section>
+
+${founderSection({ alt: true })}
 
 ${ctaBand({ title: "Découvrir SF GROUP", text: "SF GROUP réunit SF Learning et trois autres branches : SF Digital Solutions, SF Events et SF Immobilier." })}`
 });

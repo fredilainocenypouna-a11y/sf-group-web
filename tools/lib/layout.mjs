@@ -2,6 +2,8 @@
    SF GROUP — gabarit HTML commun aux 5 sites
    ========================================================================== */
 
+import { createHash } from "node:crypto";
+
 export const BASE = "https://fredilainocenypouna-a11y.github.io/sf-group-web";
 
 export const SITES = {
@@ -54,8 +56,29 @@ export const CONTACT = {
   wa: "https://wa.me/242061090452",
   tiktok: "https://www.tiktok.com/@sfmusique",
   siteMusique: "https://fredilainocenypouna-a11y.github.io/sf-musique-site/",
-  github: "https://github.com/fredilainocenypouna-a11y"
+  github: "https://github.com/fredilainocenypouna-a11y",
+  linkedin: "https://www.linkedin.com/in/fredilain-oceny-pouna"
 };
+
+export const FOUNDER = {
+  name: "Fredilain Oceny POUNA",
+  role: "Fondateur de SF GROUP",
+  city: "Pointe-Noire, République du Congo",
+  linkedin: "https://www.linkedin.com/in/fredilain-oceny-pouna",
+  bio: "Fredilain Oceny POUNA est le fondateur de SF GROUP, groupe entrepreneurial basé à Pointe-Noire, en République du Congo. Il dirige les quatre branches du groupe : SF Digital Solutions, SF Events, SF Learning et SF Immobilier."
+};
+
+export const PHOTO_CREDITS = [
+  ["Pointe-Noire", "ArnoBOUJIKA", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Wikim%C3%A9dia_R%C3%A9publique_du_Congo_-_Pointe_Noire._01.jpg"],
+  ["Microphone sur scène (SF Events)", "Freestocks.org", "CC0 1.0", "https://stocksnap.io/photo/microphone-music-8KQC04JDT0"],
+  ["Groupe sur scène (SF Events)", "Michael Mongin", "CC0 1.0", "https://stocksnap.io/photo/band-musicians-F5CE4RRRRY"],
+  ["Apprentissage sur ordinateur (SF Learning)", "Kristin Hardwick", "CC0 1.0", "https://stocksnap.io/photo/woman-working-VYHFHSGD2L"],
+  ["Salle de classe (SF Learning)", "Harrison Keely", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Students_in_a_high_school_classroom_in_North_Carolina_09.jpg"],
+  ["Écran de code (SF Digital Solutions)", "One Idea LLC", "CC0 1.0", "https://stocksnap.io/photo/computer-code-AWXC4NOFZN"],
+  ["Salle de serveurs (visuel d'illustration SF SENTINEL)", "Rawpixel (domaine public)", "CC0 1.0", "https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain"],
+  ["Câbles réseau (visuel d'illustration SF CONNECT)", "Lenharth Systems", "CC0 1.0", "https://stocksnap.io/photo/network-cable-QVKM5X26VN"],
+  ["Parcelles et terrains (5 photos d'illustration)", "Matt Bango, JJ Skys the Limit, Claudel Rheault", "CC0 1.0", "https://stocksnap.io/photo/grassy-field-QLGNECZNME"]
+];
 
 export function wa(text) {
   return CONTACT.wa + "?text=" + encodeURIComponent(text);
@@ -66,7 +89,7 @@ export function icon(name, extra = "") {
 }
 
 export function ext(href) {
-  return `href="${href}" target="_blank" rel="noopener"`;
+  return `href="${href}" target="_blank" rel="noopener noreferrer"`;
 }
 
 /* Lien vers un autre site du groupe : URL de secours relative, remplacée par /config/sites.js */
@@ -149,6 +172,7 @@ function footer(site) {
             <li>${icon("i-external")}<a ${ext(CONTACT.tiktok)}>TikTok @sfmusique</a></li>
             <li>${icon("i-external")}<a ${ext(CONTACT.siteMusique)}>Site SF MUSIQUE</a></li>
             <li>${icon("i-external")}<a ${ext(CONTACT.github)}>GitHub de Fredilain Oceny Pouna</a></li>
+            <li>${icon("i-external")}<a ${ext(FOUNDER.linkedin)}>LinkedIn de Fredilain Oceny Pouna</a></li>
             <li>${icon("i-info")}<a ${siteLink("group", "contact.html")}>Contact SF GROUP</a></li>
           </ul>
         </div>
@@ -157,6 +181,7 @@ function footer(site) {
         <span>© <span data-year>2026</span> SF GROUP — Pointe-Noire, Congo. Tous droits réservés.</span>
         <nav aria-label="Liens légaux">
           <a href="mentions-legales.html">Mentions légales</a>
+          <a href="mentions-legales.html#credits-photos">Crédits photos</a>
           <a href="confidentialite.html">Politique de confidentialité</a>
           <a href="index.html">Accueil</a>
         </nav>
@@ -165,14 +190,35 @@ function footer(site) {
   </footer>`;
 }
 
+function sha256(text) {
+  return "'sha256-" + createHash("sha256").update(text, "utf8").digest("base64") + "'";
+}
+
 export function page({ site, active, title, description, body, script = "" }) {
   const s = SITES[site];
   const canonical = `${BASE}/${site}/` + (active && active !== "index.html" ? active : "");
+  const headScript = 'document.documentElement.classList.add("js");';
+  const scriptHashes = [sha256(headScript)];
+  for (const m of script.matchAll(/<script>([\s\S]*?)<\/script>/g)) scriptHashes.push(sha256(m[1]));
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${scriptHashes.join(" ")}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' mailto: https://wa.me",
+    "frame-src 'none'"
+  ].join("; ");
   return `<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="${csp}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#071A3E">
@@ -303,6 +349,39 @@ export function ctaBand({ title = "Une question, un projet ?", text = "Écrivez 
   </section>`;
 }
 
+/* ---- Fondateur et photos d'illustration --------------------------------- */
+
+export function founderBlock() {
+  return `<div class="founder reveal">
+          <span class="founder-avatar" aria-hidden="true">FP</span>
+          <div>
+            <span class="eyebrow">Fondateur</span>
+            <h2>${FOUNDER.name}</h2>
+            <span class="founder-role">${FOUNDER.role} — ${FOUNDER.city}</span>
+            <p>${FOUNDER.bio}</p>
+            <div class="founder-links">
+              <a class="btn btn-ghost btn-sm" ${ext(FOUNDER.linkedin)}>${icon("i-external")}Profil LinkedIn</a>
+              <a class="btn btn-ghost btn-sm" href="mailto:${CONTACT.email}">${icon("i-mail")}Écrire à SF GROUP</a>
+            </div>
+          </div>
+        </div>`;
+}
+
+export function founderSection({ alt = false } = {}) {
+  return `  <section class="section${alt ? " section-alt" : ""}" id="fondateur">
+    <div class="wrap">
+      ${founderBlock()}
+    </div>
+  </section>`;
+}
+
+export function illustrationFigure({ src, alt, caption, width, height, badge = "Visuel d'illustration" }) {
+  return `<figure class="photo-figure reveal">
+          <img src="${src}" width="${width}" height="${height}" loading="lazy" alt="${alt}">
+          <figcaption><span>${caption}</span><span class="photo-badge">${badge}</span></figcaption>
+        </figure>`;
+}
+
 /* ---- Pages légales communes ---------------------------------------------- */
 
 export function legalMentions(site) {
@@ -318,10 +397,14 @@ export function legalMentions(site) {
       <h2>Éditeur du site</h2>
       <p><strong>SF GROUP</strong> — groupe entrepreneurial.<br>
       Siège : ${CONTACT.address}.<br>
-      Représentant : Fredilain Oceny Pouna.<br>
+      Fondateur et représentant : ${FOUNDER.name}, fondateur de SF GROUP.<br>
       Email : <a href="mailto:${CONTACT.email}">${CONTACT.email}</a><br>
       Téléphone / WhatsApp : <a href="${CONTACT.tel}">${CONTACT.phone}</a></p>
       <p>Ce site est le site officiel de ${site === "group" ? "SF GROUP, maison mère du groupe" : `la branche ${s.label} de SF GROUP`}.</p>
+
+      <h2 id="fondateur">Fondateur</h2>
+      <p>${FOUNDER.bio}</p>
+      <p>Profil LinkedIn : <a ${ext(FOUNDER.linkedin)}>linkedin.com/in/fredilain-oceny-pouna</a>.</p>
 
       <h2>Informations légales</h2>
       <p>Les numéros d'immatriculation officiels (RCCM, NIU) et les coordonnées complètes de l'éditeur seront ajoutés dans cette section dès réception des documents officiels. Aucune information non vérifiée n'est publiée ici.</p>
@@ -341,6 +424,13 @@ export function legalMentions(site) {
       <h2>Droit applicable</h2>
       <p>Le présent site est soumis au droit congolais. En cas de litige, les juridictions compétentes sont celles de Pointe-Noire, République du Congo.</p>
 
+      <h2 id="credits-photos">Crédits photos</h2>
+      <p>Les photos d'illustration utilisées sur les sites de SF GROUP sont des photos libres de droits, utilisées avec leur mention de licence :</p>
+      <ul>
+        ${PHOTO_CREDITS.map(([usage, author, license, url]) => `<li>${usage} — ${author}, ${license}, <a ${ext(url)}>source</a>.</li>`).join("\n        ")}
+      </ul>
+      <p>Les captures d'écran de SF MUSIQUE, le visuel SF BIBLE, le visuel officiel SF PROTECT et l'affiche Luango sont des documents internes de SF GROUP. Le logo officiel SF GROUP n'est ni redessiné ni remplacé.</p>
+
       <p><em>Dernière mise à jour : décembre 2026.</em></p>
     </div>
   </section>`
@@ -359,6 +449,15 @@ export function legalPrivacy(site) {
     <div class="wrap prose">
       <h2>Principe</h2>
       <p>Ce site est un site vitrine statique. Il ne crée aucun compte, n'utilise aucun cookie publicitaire, n'installe aucun outil de mesure d'audience et ne collecte aucune donnée personnelle via un serveur.</p>
+
+      <h2>Responsable du traitement</h2>
+      <p>SF GROUP, groupe entrepreneurial basé à ${CONTACT.address}, représenté par son fondateur ${FOUNDER.name}. Contact pour toute question relative aux données : <a href="mailto:${CONTACT.email}">${CONTACT.email}</a> ou WhatsApp au <a href="${CONTACT.tel}">${CONTACT.phone}</a>.</p>
+
+      <h2>Finalité et base légale</h2>
+      <p>Les informations saisies dans les formulaires servent uniquement à préparer votre demande de devis, de commande ou de renseignement sur une annonce. Elles ne sont envoyées que si vous cliquez sur WhatsApp ou email : la base légale est votre consentement. Aucune prospection commerciale n'est réalisée et aucune décision automatisée n'est prise.</p>
+
+      <h2>Destinataires et transferts</h2>
+      <p>Si vous choisissez WhatsApp, le message est transmis par WhatsApp (Meta) ; si vous choisissez l'email, il est transmis par votre messagerie vers ${CONTACT.email}. Ces services peuvent traiter des données en dehors de la République du Congo, selon leurs propres conditions. Le profil LinkedIn du fondateur est un simple lien externe : aucune donnée n'est transmise par le site tant que vous ne cliquez pas.</p>
 
       <h2>Formulaires et boutons de contact</h2>
       <p>Les formulaires présents sur ce site (par exemple la demande de devis ou la commande de création) fonctionnent uniquement dans votre navigateur : ils préparent un message. Aucune de ces informations n'est envoyée à SF GROUP par le site lui-même.</p>

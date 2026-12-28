@@ -1,7 +1,7 @@
 /* SF Digital Solutions — branche logiciel (digital/) */
 import {
   page, hero, pageHead, ctaBand, icon, ext, siteLink, wa, CONTACT,
-  legalMentions, legalPrivacy
+  legalMentions, legalPrivacy, founderSection, illustrationFigure
 } from "../lib/layout.mjs";
 
 const SHOTS = [
@@ -114,6 +114,26 @@ const home = page({
       </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap photo-band">
+      ${illustrationFigure({ src: "assets/atelier.webp", alt: "Écran d'ordinateur affichant du code informatique", caption: "Atelier de développement — photo d'illustration (One Idea LLC, CC0, StockSnap).", width: 960, height: 640 })}
+      <div>
+        <span class="eyebrow">Développement</span>
+        <h2 class="section-title">Concevoir et éditer des applications</h2>
+        <div class="prose">
+          <p>SF Digital Solutions conçoit et édite les applications de SF GROUP : SF MUSIQUE (centre multimédia), SF BIBLE (lecture de la Bible), SF SENTINEL, SF CONNECT et SF PROTECT.</p>
+          <p>Les applications de bureau et multimédia documentées sont présentées avec leur statut réel ; les fiches en préparation sont signalées comme telles.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="produits.html">${icon("i-layers")}Voir les produits</a>
+          <a class="btn btn-ghost" href="devis.html">${icon("i-send")}Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+${founderSection({ alt: true })}
 
   <section class="section">
     <div class="wrap">
@@ -280,7 +300,7 @@ const produits = page({
 
       <article class="product reveal" id="sf-protect">
         <div class="product-media">
-          <img src="assets/sf-protect.webp" width="420" height="328" loading="lazy" alt="Visuel de marque SF PROTECT" style="max-width:340px;margin-inline:auto">
+          <img src="assets/sf-protect.svg" width="512" height="512" loading="lazy" alt="Visuel de marque officiel SF PROTECT" style="max-width:300px;margin-inline:auto">
         </div>
         <div>
           <div class="badge-row"><span class="badge badge-neutral">Fiche en préparation</span></div>
@@ -295,11 +315,11 @@ const produits = page({
 
       <article class="product reverse reveal" id="sf-sentinel">
         <div class="product-media">
-          <div class="product-art">
-            ${icon("i-target")}
-            <strong>SF SENTINEL</strong>
-            <span>Fiche produit en préparation</span>
-          </div>
+          <figure class="photo-figure photo-cover" style="margin:0">
+            <img src="assets/sf-sentinel.webp" width="960" height="540" loading="lazy" alt="Illustration : salle de serveurs éclairée en bleu (ne représente pas le produit SF SENTINEL)">
+            <span class="listing-badge badge badge-dark">Visuel d'illustration</span>
+          </figure>
+          <p class="photo-caption">Photo d'illustration libre de droits (Rawpixel, CC0) : elle ne représente pas le produit SF SENTINEL.</p>
         </div>
         <div>
           <div class="badge-row"><span class="badge badge-neutral">Fiche en préparation</span></div>
@@ -314,11 +334,11 @@ const produits = page({
 
       <article class="product reveal" id="sf-connect">
         <div class="product-media">
-          <div class="product-art">
-            ${icon("i-plug")}
-            <strong>SF CONNECT</strong>
-            <span>Fiche produit en préparation</span>
-          </div>
+          <figure class="photo-figure photo-cover" style="margin:0">
+            <img src="assets/sf-connect.webp" width="960" height="642" loading="lazy" alt="Illustration : câbles réseau (ne représente pas le produit SF CONNECT)">
+            <span class="listing-badge badge badge-dark">Visuel d'illustration</span>
+          </figure>
+          <p class="photo-caption">Photo d'illustration libre de droits (Lenharth Systems, CC0) : elle ne représente pas le produit SF CONNECT.</p>
         </div>
         <div>
           <div class="badge-row"><span class="badge badge-neutral">Fiche en préparation</span></div>
@@ -395,7 +415,7 @@ const portfolio = page({
 
       <article class="product reveal" style="margin-top:32px">
         <div class="product-media">
-          <img src="assets/sf-protect.webp" width="420" height="328" loading="lazy" alt="Visuel de marque SF PROTECT" style="max-width:340px;margin-inline:auto">
+          <img src="assets/sf-protect.svg" width="512" height="512" loading="lazy" alt="Visuel de marque officiel SF PROTECT" style="max-width:300px;margin-inline:auto">
         </div>
         <div>
           <div class="badge-row"><span class="badge badge-neutral">Fiche en préparation</span></div>
@@ -425,6 +445,7 @@ const DEVIS_SCRIPT = `<script>
   var delai = document.getElementById("d-delai");
   var waBtn = document.getElementById("devis-wa");
   var mailBtn = document.getElementById("devis-mail");
+  var form = document.getElementById("devis-form");
   if (!nom || !waBtn || !mailBtn) return;
   function val(el) { return (el.value || "").trim(); }
   function update() {
@@ -436,6 +457,7 @@ const DEVIS_SCRIPT = `<script>
     el.addEventListener("input", update);
     el.addEventListener("change", update);
   });
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); update(); });
   update();
 })();
 </script>`;
@@ -479,7 +501,7 @@ const devis = page({
           <label for="d-delai">Délai souhaité (facultatif)</label>
           <input id="d-delai" type="text" name="delai" placeholder="Ex. : dans deux mois">
         </div>
-        <p class="field-hint">Les boutons ci-dessous préparent un message et ouvrent WhatsApp ou votre messagerie. Le site n'envoie aucune donnée et ne stocke rien.</p>
+        <p class="field-hint">Les boutons ci-dessous préparent un message et ouvrent WhatsApp ou votre messagerie. Le site n'envoie aucune donnée et ne stocke rien. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
         <div class="hero-actions" style="margin-top:0">
           <a class="btn btn-primary btn-lg" id="devis-wa" ${ext(wa("Bonjour SF Digital Solutions, je souhaite demander un devis."))}>${icon("i-chat")}Envoyer sur WhatsApp</a>
           <a class="btn btn-ghost btn-lg" id="devis-mail" href="mailto:${CONTACT.email}?subject=Demande%20de%20devis%20-%20SF%20Digital%20Solutions">${icon("i-mail")}Envoyer par email</a>

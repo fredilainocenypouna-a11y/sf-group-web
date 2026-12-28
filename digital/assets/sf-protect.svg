@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SF Protect — certifié sécurisé">
+  <defs>
+    <linearGradient id="sp-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.42" stop-color="#2563eb"/>
+      <stop offset="0.78" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="sp-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0b1234" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="sp-text" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#bfdbfe"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="sp-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="0.5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="sp-glow" cx="0.5" cy="0.36" r="0.55">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Halo -->
+  <circle cx="256" cy="230" r="228" fill="url(#sp-glow)"/>
+
+  <!-- Bouclier -->
+  <path d="M256 28 L462 98 V268 C462 380 364 458 256 494 C148 458 50 380 50 268 V98 Z"
+        fill="url(#sp-shield)" stroke="url(#sp-edge)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M256 54 L438 116 V268 C438 366 350 434 256 466 C162 434 74 366 74 268 V116 Z"
+        fill="url(#sp-inner)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Pastille de certification (coche) -->
+  <circle cx="256" cy="142" r="34" fill="#ffffff" fill-opacity="0.14" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="2.5"/>
+  <path d="M239 142 l12 13 l24 -27" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Monogramme SF -->
+  <text x="258" y="268" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+        font-size="132" font-weight="900" font-style="italic" letter-spacing="-4"
+        fill="url(#sp-text)" stroke="#0b1234" stroke-opacity="0.35" stroke-width="2">SF</text>
+
+  <!-- Nom du service -->
+  <text x="256" y="326" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif"
+        font-size="46" font-weight="800" letter-spacing="9" fill="#ffffff">PROTECT</text>
+
+  <!-- Filet lumineux -->
+  <rect x="150" y="350" width="212" height="3" rx="1.5" fill="url(#sp-edge)" opacity="0.85"/>
+
+  <!-- Mention de certification -->
+  <text x="256" y="386" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif"
+        font-size="21" font-weight="700" letter-spacing="2.4" fill="#dbeafe">CERTIFIÉ SÉCURISÉ</text>
+
+  <!-- Petits reflets -->
+  <path d="M120 130 C136 96 170 78 204 72" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="404" cy="420" r="4" fill="#7dd3fc" opacity="0.8"/>
+  <circle cx="108" cy="360" r="3" fill="#a855f7" opacity="0.8"/>
+</svg>
