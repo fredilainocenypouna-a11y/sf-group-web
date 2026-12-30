@@ -19,6 +19,16 @@ Elles servent d'illustration : elles ne représentent pas un bien, un produit ou
 | `immobilier/assets/terrain-4.webp` | Champ fauché et arbres | JJ Skys the Limit | CC0 1.0 | https://stocksnap.io/photo/grassy-field-TQZZ18QJPR |
 | `immobilier/assets/terrain-5.webp` | Vallée verdoyante | Claudel Rheault | CC0 1.0 | https://stocksnap.io/photo/nature-landscape-Y65WP68WKD |
 
+## Photos réelles fournies par SF GROUP
+
+Ces photos sont des documents internes de SF GROUP. Ce ne sont pas des photos de stock.
+
+| Fichier | Sujet | Source |
+|---------|-------|--------|
+| `immobilier/assets/luango-bornage.webp` | Parcelle en cours de bornage dans une prairie côtière, secteur Pointe-Indienne (Luango) | Photo fournie par SF GROUP (photo du 11/12/2026, recadrée en 960×600) |
+
+L'affiche officielle Luango (`immobilier/assets/luango-affiche.webp`, `luango-terrain.webp`) reste un document interne de SF GROUP.
+
 Les visuels de marque et captures (logo officiel SF GROUP, captures SF MUSIQUE 5.0, visuel SF BIBLE,
 visuel officiel SF PROTECT `digital/assets/sf-protect.svg`, affiche officielle Luango) sont des
 documents internes de SF GROUP. Le logo officiel n'est jamais redessiné ni remplacé.

@@ -18,6 +18,11 @@ const LISTINGS = [
     price: 9000000,
     image: "assets/terrain-1.webp",
     alt: "Illustration : prairie clôturée, photo libre de droits (ne correspond pas au bien annoncé)",
+    facts: [
+      ["Quartier", "Ngoyo"],
+      ["Surface", "Non précisée"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -29,6 +34,11 @@ const LISTINGS = [
     price: 12000000,
     image: "assets/terrain-2.webp",
     alt: "Illustration : champ vert traversé par un chemin, photo libre de droits (ne correspond pas au bien annoncé)",
+    facts: [
+      ["Quartier", "Ngoyo (marché central)"],
+      ["Surface", "Non précisée"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -38,12 +48,20 @@ const LISTINGS = [
     loc: "Luango",
     title: "Terrain à Luango — lot de 500 m²",
     price: 3000000,
-    image: "assets/luango-affiche.webp",
-    alt: "Affiche officielle SF IMMOBILIER : terrain à vendre à Luango, secteur Pointe-Indienne, 1 000 m² divisible en 2 lots de 500 m².",
-    badge: "Affiche officielle",
-    badgeClass: "badge-soon",
+    image: "assets/luango-bornage.webp",
+    alt: "Photo réelle : parcelle en cours de bornage dans une prairie côtière, poteau de borne planté dans l'herbe, mer à l'horizon (secteur Pointe-Indienne, photo fournie par SF GROUP).",
+    badge: "Photo réelle",
+    badgeClass: "badge-live",
+    w: 960,
+    h: 600,
     meta: "Terrain de 1 000 m² divisible en 2 lots de 500 m². Lot de 500 m² : 3 000 000 FCFA ; terrain de 1 000 m² : 6 000 000 FCFA. Prix légèrement négociable.",
-    source: "Source : affiche officielle SF IMMOBILIER (secteur Pointe-Indienne). Contact affiché sur l'affiche : +242 06 109 04 52 / +242 05 303 07 30."
+    facts: [
+      ["Quartier", "Luango (secteur Pointe-Indienne)"],
+      ["Surface", "Lot de 500 m² (terrain de 1 000 m² divisible)"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
+    poster: "assets/luango-affiche.webp",
+    source: "Source : affiche officielle SF IMMOBILIER (secteur Pointe-Indienne) et photo réelle du bornage fournie par SF GROUP. Contact affiché sur l'affiche : +242 06 109 04 52 / +242 05 303 07 30."
   },
   {
     id: "parcelle-500-construction",
@@ -54,7 +72,12 @@ const LISTINGS = [
     price: 10500000,
     image: "assets/terrain-3.webp",
     alt: "Illustration : clairière au bord d'une rivière, photo libre de droits (ne correspond pas au bien annoncé)",
-    meta: "Parcelle de 500 m² avec construction existante.",
+    facts: [
+      ["Quartier", "Non précisé (Pointe-Noire)"],
+      ["Surface", "500 m²"],
+      ["Construction", "Existante"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -66,6 +89,11 @@ const LISTINGS = [
     price: 40000000,
     image: "assets/terrain-4.webp",
     alt: "Illustration : champ fauché bordé d'arbres, photo libre de droits (ne correspond pas au bien annoncé)",
+    facts: [
+      ["Quartier", "Ngoyo centrale"],
+      ["Surface", "Non précisée"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   },
   {
@@ -77,12 +105,17 @@ const LISTINGS = [
     price: 5000000,
     image: "assets/terrain-5.webp",
     alt: "Illustration : vallée verdoyante, photo libre de droits (ne correspond pas au bien annoncé)",
+    facts: [
+      ["Quartier", "Quartier 11 Morts"],
+      ["Surface", "Non précisée"],
+      ["Disponibilité", "À confirmer avec SF Immobilier"]
+    ],
     source: "Annonce publiée sur Facebook Marketplace par SF GROUP (SF Groupp)."
   }
 ];
 
 function listingCard(l) {
-  const media = `<img src="${l.image}" width="960" height="540" loading="lazy" alt="${l.alt}">`;
+  const media = `<img src="${l.image}" width="${l.w || 960}" height="${l.h || 540}" loading="lazy" alt="${l.alt}">`;
   const badgeClass = l.badgeClass || "badge-dark";
   const badgeLabel = l.badge || "Visuel d'illustration";
   const msg = "Bonjour SF Immobilier, je suis intéressé(e) par l'annonce : " + l.title + " (" + l.loc + ") - " + fmt(l.price) + " FCFA. Merci de me donner plus d'informations.";
@@ -95,8 +128,10 @@ function listingCard(l) {
           <span class="listing-loc">${icon("i-pin")}${l.loc}</span>
           <h3>${l.title}</h3>
           <div class="listing-price">${fmt(l.price)}<small>FCFA</small></div>
+          ${l.facts ? `<dl class="listing-facts">${l.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
           ${l.meta ? `<p class="listing-meta">${l.meta}</p>` : ""}
           <p class="listing-ref">${l.source}</p>
+          ${l.poster ? `<p class="listing-ref"><a ${ext(l.poster)}>Voir l'affiche officielle Luango</a></p>` : ""}
           <a class="btn btn-primary btn-sm" ${ext(wa(msg))}>${icon("i-chat")}Se renseigner</a>
         </div>
       </article>`;
@@ -150,11 +185,11 @@ const home = page({
       <div class="section-head">
         <span class="eyebrow">Annonces</span>
         <h2 class="section-title">Parcelles et terrains disponibles</h2>
-        <p class="section-lead">Six annonces publiées par SF GROUP. Cliquez sur « Se renseigner » pour demander des informations sur une parcelle sur WhatsApp.</p>
+        <p class="section-lead">Six annonces publiées par SF GROUP. Cliquez sur « Se renseigner » pour demander des informations sur une parcelle sur WhatsApp. Chaque fiche indique ce qui est connu et ce qui reste à confirmer.</p>
       </div>
       <div class="note note-neutral" style="margin-bottom:24px">
         ${icon("i-info")}
-        <div><strong>Source des annonces.</strong> Les prix et descriptions reprennent les annonces publiées sur Facebook Marketplace (SF Groupp) et l'affiche officielle Luango. Aucun prix ni aucune description n'a été modifié. Les visuels sans photo réelle sont des photos d'illustration libres de droits.</div>
+        <div><strong>Source des annonces.</strong> Les prix et descriptions reprennent les annonces publiées sur Facebook Marketplace (SF Groupp) et l'affiche officielle Luango. Aucun prix ni aucune description n'a été modifié. Les mentions « non précisée » et « à confirmer » signalent une information absente des annonces. Les annonces sans photo réelle affichent une photo d'illustration libre de droits, signalée par le badge « Visuel d'illustration ».</div>
       </div>
       <div class="filter-bar">
         <label for="f-quartier">Quartier</label>
@@ -189,12 +224,12 @@ const home = page({
         <article class="card reveal">
           <span class="card-icon">${icon("i-list")}</span>
           <h3>Annonces publiées</h3>
-          <p>Les six annonces reprennent les informations publiées par SF GROUP. Aucun prix, aucune surface et aucune description n'ont été ajoutés.</p>
+          <p>Les six annonces reprennent les informations publiées par SF GROUP. Aucun prix, aucune surface et aucune description n'ont été ajoutés : les surfaces indiquées viennent de l'annonce ou de l'affiche officielle, et les mentions « non précisée » ou « à confirmer » signalent une information manquante.</p>
         </article>
         <article class="card reveal">
           <span class="card-icon">${icon("i-image")}</span>
           <h3>Photos</h3>
-          <p>Les photos réelles des annonces Marketplace ne sont pas encore disponibles sur ce site. Cinq annonces affichent une photo d'illustration libre de droits, signalée par le badge « Visuel d'illustration » : elle ne correspond pas au bien annoncé. L'annonce Luango utilise l'affiche officielle.</p>
+          <p>L'annonce Luango affiche une photo réelle du terrain en cours de bornage (secteur Pointe-Indienne) ; l'affiche officielle reste consultable. Pour les cinq autres annonces, aucune photo réelle n'a pu être rattachée avec certitude : elles affichent une photo d'illustration libre de droits, signalée par le badge « Visuel d'illustration », qui ne correspond pas au bien annoncé. Les photos réelles de chaque parcelle restent à fournir par SF GROUP.</p>
         </article>
         <article class="card reveal">
           <span class="card-icon">${icon("i-shield")}</span>

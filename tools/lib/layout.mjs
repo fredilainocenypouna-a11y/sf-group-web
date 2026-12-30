@@ -429,7 +429,7 @@ export function legalMentions(site) {
       <ul>
         ${PHOTO_CREDITS.map(([usage, author, license, url]) => `<li>${usage} — ${author}, ${license}, <a ${ext(url)}>source</a>.</li>`).join("\n        ")}
       </ul>
-      <p>Les captures d'écran de SF MUSIQUE, le visuel SF BIBLE, le visuel officiel SF PROTECT et l'affiche Luango sont des documents internes de SF GROUP. Le logo officiel SF GROUP n'est ni redessiné ni remplacé.</p>
+      <p>Les captures d'écran de SF MUSIQUE, le visuel SF BIBLE, le visuel officiel SF PROTECT, l'affiche Luango et les photos réelles de parcelles fournies par SF GROUP sont des documents internes de SF GROUP. Le logo officiel SF GROUP n'est ni redessiné ni remplacé.</p>
 
       <p><em>Dernière mise à jour : décembre 2026.</em></p>
     </div>

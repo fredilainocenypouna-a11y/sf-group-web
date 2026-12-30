@@ -103,6 +103,7 @@ Le déploiement prend environ une minute.
 - Les produits SF MUSIQUE, SF BIBLE, SF SENTINEL, SF CONNECT et SF PROTECT sont présentés comme des produits de SF Digital Solutions, jamais comme des entreprises indépendantes.
 - Le logo officiel SF GROUP n'est jamais redessiné, déformé ni remplacé.
 - Les photos d'illustration sont libres de droits, créditées dans `design-system/photos/CREDITS.md` et dans les mentions légales ; elles portent la mention « Visuel d'illustration » et ne représentent jamais un bien, un produit ou une réalisation de SF GROUP.
+- Les photos réelles des biens (par exemple le bornage Luango) sont des documents internes de SF GROUP : elles ne portent pas le badge « Visuel d'illustration » et ne sont rattachées à une annonce que si la correspondance est certaine.
 - Fredilain Oceny POUNA est présenté comme fondateur de SF GROUP (Pointe-Noire, Congo), sans date de création, chiffre d'affaires ni nombre de clients inventé. LinkedIn : https://www.linkedin.com/in/fredilain-oceny-pouna
 - Les formulaires (devis, commande) ne stockent rien : ils préparent un message WhatsApp ou email. La touche Entrée ne soumet pas le formulaire.
 
