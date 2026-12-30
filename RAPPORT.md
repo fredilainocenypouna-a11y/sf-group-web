@@ -1,6 +1,6 @@
 # SF GROUP — Rapport d'audit, d'architecture et de mise en ligne
 
-**Date :** 28 décembre 2026 (mise à jour : nuit 2 — voir §9)
+**Date :** 30 décembre 2026 (mise à jour : nuit 3 — voir §10 ; nuit 2 — voir §9)
 **Dépôt :** https://github.com/fredilainocenypouna-a11y/sf-group-web
 **Site (accès unique) :** https://fredilainocenypouna-a11y.github.io/sf-group-web/ → redirige vers le site SF GROUP
 
@@ -121,7 +121,7 @@ sf-group-web/
 - **SF Digital Solutions** : services documentés (applications de bureau, multimédia, mobiles), 5 fiches produits avec statut, 12 captures SF MUSIQUE 5.0, capture SF BIBLE, visuel SF PROTECT, portfolio, page Devis.
 - **SF Events** : packs Starter 5 000, Personal 10 000, Voice 20 000 FCFA ; options Personnage 10 000, Affiche 5 000, Visualizer 10 000, Remix 5 000, Instrumental 3 000, Réécriture 5 000, Révision 3 000, Clip IA 20 000 à 40 000 FCFA sur devis ; 50 % à la commande ; délai 24 à 72 h ; autorisation écrite pour la voix d'un tiers ; page Commander avec estimation.
 - **SF Learning** : branche formation en ligne, catalogue en cours de publication, contacts WhatsApp / email / adresse.
-- **SF Immobilier** : les 6 annonces avec prix d'origine, l'affiche officielle Luango et ses informations, photos d'illustration libres de droits pour les 5 annonces sans photo (voir §9.1), avertissements sur la source et la confirmation avant engagement, contact WhatsApp / téléphone.
+- **SF Immobilier** : les 6 annonces avec prix d'origine, quartier, surface et disponibilité connus (voir §10.2), photo réelle du bornage pour Luango (affiche officielle conservée en lien), photos d'illustration libres de droits pour les 5 annonces sans photo confirmée (voir §9.1 et §10.3), avertissements sur la source et la confirmation avant engagement, contact WhatsApp / téléphone.
 
 ---
 
@@ -132,7 +132,7 @@ sf-group-web/
 | SF Learning | Catalogue complet (catégories, formations, durées, niveaux), tarifs (dont le tarif débutant 11 000 FCFA non confirmé), modalités d'inscription et de paiement, lien de la plateforme. |
 | SF Events | Composition détaillée des packs Starter, Personal et Voice ; périmètre du Clip IA et de chaque option ; exemples de réalisations (audio, images, vidéos) ; modalités de paiement (Mobile Money, numéro). |
 | SF Digital Solutions | Fiches SF SENTINEL, SF CONNECT, SF PROTECT (fonctionnalités, captures, statut, date) ; date de sortie et canal de téléchargement de SF MUSIQUE 5.0 ; statut et écrans supplémentaires de SF BIBLE ; grille de prestations et tarifs de services ; position de SF IMMO. |
-| SF Immobilier | Photos réelles des 6 annonces ; surfaces et quartiers précis pour 5 annonces (seule « Parcelle 500 m² avec construction existante » donne une surface) ; disponibilité à jour ; lien de la page Facebook « SF Groupp » ; confirmation du second numéro et des montants Luango. |
+| SF Immobilier | Photos réelles des 5 annonces encore illustrées et confirmation du rattachement des photos trouvées (bornage Luango, construction, parcelle Ngoyo) ; surfaces et quartiers précis pour 5 annonces (seule « Parcelle 500 m² avec construction existante » donne une surface) ; disponibilité à jour ; lien de la page Facebook « SF Groupp » ; confirmation du second numéro et des montants Luango. |
 | SF GROUP | RCCM / NIU et informations légales complètes ; année de création et histoire ; nom officiel du représentant légal ; page Facebook officielle ; éventuelles certifications ou références clients (aucune n'a été inventée). |
 | Technique | Domaines définitifs (les URLs GitHub Pages sont configurables dans `config/sites.js`). |
 
@@ -234,3 +234,73 @@ GitHub Pages est conservé : le déploiement Freebuff (Sites) exige un compte Fr
 - Navigateur (Chromium local, 28/12/2026) : SF GROUP (accueil, mobile 390 px : menu ouvert, `aria-expanded="true"`, aucun débordement horizontal), À propos (photo Pointe-Noire + bloc fondateur + LinkedIn), SF Digital produits (visuel officiel SF PROTECT, photos SENTINEL/CONNECT chargées, 0 `product-art`), SF Events commander (pack Voice présélectionné ; Personnage + Affiche + Clip IA → 35 000 FCFA + clip IA sur devis, acompte 17 500 FCFA), Devis (liens WhatsApp et email générés avec les accents), SF Immobilier (6 visuels chargés, filtre Ngoyo → 3 annonces, tri croissant 9 / 12 / 40 M FCFA), SF Learning (2 photos + fondateur), 0 erreur console.
 - Non vérifié : l'envoi réel des messages WhatsApp et email (ouverture de l'application externe), le rendu sur tous les navigateurs et tailles d'écran.
 - En ligne (28/12/2026, après déploiement du commit `f9c2434`) : racine, 5 sites et `RAPPORT.md` HTTP 200 ; 25 pages et 19 ressources contrôlées HTTP 200 ; redirection HTTP → HTTPS en 301 ; HSTS `max-age=31556952` ; marqueurs CSP, fondateur, LinkedIn, visuels et crédits présents dans le HTML servi.
+
+---
+
+## 10. Nuit 3 — SF Immobilier : vraies photos et informations confirmées (30 décembre 2026)
+
+### 10.1 Photos réelles trouvées sur le PC
+
+Recherche effectuée dans `C:\Users\SF GROUP\Downloads`, `Pictures` (y compris `Camera Roll`, `Saved Pictures`, `Screenshots`), `Desktop`, `Documents`, `OneDrive` et dans les pièces jointes `.cloud-attachments`. Les photos trouvées sont des images WhatsApp reçues les 11, 12, 13 et 14 décembre 2026. Aucune ne porte de nom d'annonce, de numéro, de légende, de coordonnée GPS ni de donnée EXIF (WhatsApp les supprime). Les 6 pages Facebook Marketplace sont inaccessibles sans compte connecté (redirection vers la page de connexion) : leur galerie n'a pas pu être consultée pour comparer.
+
+| Série | Fichiers | Contenu | Rapprochement | Décision |
+|-------|----------|---------|----------------|----------|
+| A — bornage | `Pictures\Saved Pictures\WhatsApp Image 2026-12-11 at 22.03.50*.jpeg` à `22.05.58.jpeg` (12 photos + 4 vidéos) | Grande parcelle en prairie côtière ; ouvrier en tenue kaki qui scelle un poteau de borne dans du béton ; mer et ville à l'horizon | **Luango (L3)** : l'affiche officielle « Luango – secteur Pointe-Indienne » montre la même scène bornée (B1 à B4) et son fond est la version générée le 12/12 de cette photo (`Parcelle balisée dans une prairie nuageuse.png`) | **Retenue** pour Luango : `immobilier/assets/luango-bornage.webp` (photo du 22.05.56 (1), recadrée, aucun visage identifiable). L'affiche officielle reste accessible en lien. |
+| B — construction ancienne | `Pictures\Camera Roll\WhatsApp Image 2026-12-12 at 19.22.45*.jpeg` (4 photos) | Parcelle enherbée devant une construction existante en béton (murs et colonnes, sans toit), quartier résidentiel | Pourrait correspondre à **L4** (« 500 m² avec construction existante ») mais aussi à une autre parcelle | **Non retenue** : deux séries (B et C) montrent une construction ; pas de preuve du rattachement à L4. |
+| C — construction en cours | `Pictures\WhatsApp Image 2026-12-13 at 18.13.22*.jpeg` à `18.13.25*.jpeg` (12 photos) | Rue avec immeuble en construction ; parcelle clôturée avec ancienne maison occupée (personnes et linge visibles) ; cour | Pourrait correspondre à **L4** ou à une annonce Ngoyo | **Non retenue** : rattachement incertain et personnes identifiables (vie privée). |
+| D — cour privée | `Pictures\Camera Roll\WhatsApp Image 2026-12-14 at 19.19.17*.jpeg` à `19.19.19.jpeg` (10 photos) | Cour d'une maison d'habitation avec enfants et linge | Aucune annonce | **Écartée** : maison privée, vie privée. |
+| E — image générée | `Downloads\Parcelle balisée dans une prairie nuageuse.png` | Version IA de la scène A | Fond de l'affiche Luango | **Non utilisée** (image générée par IA). |
+| F — affiches Luango | `immobilier/assets/luango-affiche.webp`, `luango-terrain.webp` | Affiche officielle (fond IA, prix, contacts) | L3 | Conservée comme document officiel, liée sous la photo réelle. |
+
+### 10.2 Ce qui a changé sur `/immobilier/`
+
+- **L3 Luango** : l'image de l'annonce est maintenant la photo réelle du bornage (`assets/luango-bornage.webp`, 960×600, 60 Ko) avec le badge « Photo réelle ». L'affiche officielle n'est plus l'image principale mais reste accessible par le lien « Voir l'affiche officielle Luango ». Alt : « Photo réelle : parcelle en cours de bornage dans une prairie côtière, poteau de borne planté dans l'herbe, mer à l'horizon (secteur Pointe-Indienne, photo fournie par SF GROUP). »
+- **Les 6 annonces** affichent un bloc Quartier / Surface / Disponibilité, rempli uniquement avec les informations publiées :
+
+| Annonce | Quartier | Surface | Disponibilité |
+|---|---|---|---|
+| L1 Ngoyo 9 000 000 | Ngoyo | Non précisée | À confirmer avec SF Immobilier |
+| L2 Ngoyo marché central 12 000 000 | Ngoyo (marché central) | Non précisée | À confirmer avec SF Immobilier |
+| L3 Luango 3 000 000 | Luango (secteur Pointe-Indienne) | Lot de 500 m² (terrain de 1 000 m² divisible) | À confirmer avec SF Immobilier |
+| L4 500 m² avec construction 10 500 000 | Non précisé (Pointe-Noire) | 500 m² + construction existante | À confirmer avec SF Immobilier |
+| L5 Ngoyo centrale 40 000 000 | Ngoyo centrale | Non précisée | À confirmer avec SF Immobilier |
+| L6 Quartier 11 Morts 5 000 000 | Quartier 11 Morts | Non précisée | À confirmer avec SF Immobilier |
+
+- Textes mis à jour : note « Source des annonces » (mentions « non précisée » / « à confirmer »), carte « Annonces publiées », carte « Photos ».
+- Mentions légales des 5 sites et `design-system/photos/CREDITS.md` : la photo réelle Luango est ajoutée aux documents internes SF GROUP.
+- Aucun prix, aucune surface, aucune disponibilité et aucun numéro de téléphone n'a été ajouté ou modifié. Les annonces Facebook ne sont pas touchées.
+
+### 10.3 Ce qui reste en illustration
+
+| Annonce | Visuel actuel | Pourquoi |
+|---|---|---|
+| L1 Ngoyo 9 000 000 | `terrain-1.webp` + badge « Visuel d'illustration » | Aucune photo trouvée ne peut être rattachée à cette annonce. |
+| L2 Ngoyo marché central 12 000 000 | `terrain-2.webp` + badge « Visuel d'illustration » | Aucune photo rattachable. |
+| L4 500 m² avec construction 10 500 000 | `terrain-3.webp` + badge « Visuel d'illustration » | Deux séries de photos montrent une construction (B : bâtiment ancien sans toit ; C : immeuble en construction + maison occupée) sans preuve du rattachement. |
+| L5 Ngoyo centrale 40 000 000 | `terrain-4.webp` + badge « Visuel d'illustration » | Aucune photo rattachable. |
+| L6 Quartier 11 Morts 5 000 000 | `terrain-5.webp` + badge « Visuel d'illustration » | Aucune photo rattachable. |
+
+Les photos des séries B et C restent sur le PC de Fredilain ; elles seront publiées dès qu'il aura confirmé l'annonce correspondante.
+
+### 10.4 Photos à fournir
+
+| Annonce | Photos qui manquent | Ce que Fredilain doit envoyer |
+|---|---|---|
+| **L1 Ngoyo 9 000 000** | Toutes | 3 à 5 photos du terrain : vue d'ensemble, accès/route, limites ou bornes, sol. Préciser la surface et si la parcelle est toujours disponible. |
+| **L2 Ngoyo marché central 12 000 000** | Toutes | 3 à 5 photos du terrain et un repère permettant de le situer par rapport au marché central. Préciser la surface et la disponibilité. |
+| **L3 Luango 3 000 000** | Confirmation + 1 à 2 photos nettes | Confirmer que la photo du bornage (22.05.56 (1)) est bien le lot Luango. Envoyer 1 à 2 photos nettes du terrain borné (bornes B1 à B4, vue d'ensemble). Confirmer 500 m² = 3 000 000 FCFA et 1 000 m² = 6 000 000 FCFA, et la disponibilité. |
+| **L4 500 m² avec construction 10 500 000** | Toutes + choix de la série | Confirmer si ce sont les photos B (bâtiment ancien sans toit) ou C (immeuble en construction) qui correspondent. Envoyer 3 à 5 photos sans personne identifiable : terrain, construction, accès. Préciser le quartier et la disponibilité. |
+| **L5 Ngoyo centrale 40 000 000** | Toutes | 3 à 5 photos du terrain, la surface et un repère précis dans Ngoyo centrale. Confirmer la disponibilité. |
+| **L6 Quartier 11 Morts 5 000 000** | Toutes | 3 à 5 photos du terrain, la surface et un repère précis dans le Quartier 11 Morts. Confirmer la disponibilité. |
+
+Format demandé : photos originales (JPEG ou PNG, au moins 1 200 px de large), sans capture d'écran ni image générée par IA, sans visage d'enfant ni de tiers non consentant. Nommer chaque fichier avec l'annonce et un numéro (`L1-ngoyo-1.jpg`, `L2-marche-1.jpg`, etc.) ou envoyer un message WhatsApp par annonce. Indiquer pour chaque annonce si elle est toujours disponible (aucune n'est marquée « vendue » à ce jour).
+
+Pour L1, L2, L4, L5 et L6, les photos seront ajoutées et le badge « Visuel d'illustration » retiré dès réception des fichiers ou de la confirmation.
+
+### 10.5 Vérifications de la nuit 3
+
+- `bun tools/build.mjs` : 25 pages générées.
+- `bun tools/check.mjs` : 25 pages, 1 563 liens internes, 36 icônes, 0 erreur (liens, scripts, CSP et empreintes, `h1`, images, `rel`, secrets, formulaires). Les 4 autres sites ne sont pas cassés (mêmes contrôles, 25 pages OK).
+- Local (Chromium, 30/12/2026, serveur local) : `/immobilier/` HTTP 200 ; les 6 images des annonces se chargent (`luango-bornage.webp` 960×600, les 5 illustrations 960×540/640) ; 6 cartes ; bloc Quartier/Surface/Disponibilité présent sur les 6 ; badge « Photo réelle » et lien vers l'affiche présents ; filtre Ngoyo → 3 annonces (Ngoyo, Ngoyo marché central, Ngoyo centrale) ; tri croissant 9 / 12 / 40 M FCFA ; aucun débordement horizontal ; 0 erreur console. Capture d'écran contrôlée (carte Luango avec la photo réelle et les nouvelles lignes d'information).
+- En ligne (30/12/2026, après déploiement du commit `460d790`) : `/immobilier/` HTTP 200 avec la photo réelle et les 6 blocs d'information ; `luango-bornage.webp` (60 224 octets), `luango-affiche.webp` et les 5 `terrain-*.webp` HTTP 200 ; `group/`, `digital/`, `events/` et `learning/` HTTP 200.
+- Non vérifié : l'envoi réel des messages WhatsApp (ouverture de l'application externe), l'accès aux annonces Facebook Marketplace (connexion requise), le rendu sur d'autres navigateurs.
